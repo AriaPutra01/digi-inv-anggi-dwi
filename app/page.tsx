@@ -458,6 +458,61 @@ export default function Home() {
 
       </section>
 
+      {/* Section 9 (Our Gallery) */}
+      <section
+        id="section-9"
+        className="relative w-full max-w-md bg-white text-slate-800 flex flex-col items-center pt-24 pb-24 z-20 shrink-0">
+        
+        {/* Title */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="flex flex-col items-center mb-12 relative">
+          
+          {/* Efek coretan cat di belakang teks */}
+          <div className="absolute -top-3 left-0 w-24 h-10 bg-slate-300/50 -rotate-6 rounded-md blur-[1px]" />
+          
+          <span className="text-sm font-serif tracking-widest uppercase mb-[-12px] z-10 relative text-slate-600">Our</span>
+          <h2 className="text-7xl font-light drop-shadow-sm relative z-10" style={{ fontFamily: "cursive" }}>
+            Gallery
+          </h2>
+        </motion.div>
+
+        {/* Gallery Grid */}
+        <div className="w-full px-6 flex flex-col gap-4">
+          {/* Large Image (Foto Besar Atas) */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.8 }}
+            className="w-full aspect-[4/5] overflow-hidden shadow-md">
+            <Image src={background} alt="Gallery 1" className="w-full h-full object-cover" />
+          </motion.div>
+
+          {/* Two Images Side by Side (2 Foto Kecil Bawah) */}
+          <div className="flex w-full gap-4">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+              className="w-1/2 aspect-[3/4] overflow-hidden shadow-md">
+              <Image src={background} alt="Gallery 2" className="w-full h-full object-cover" />
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.8, delay: 0.4 }}
+              className="w-1/2 aspect-[3/4] overflow-hidden shadow-md">
+              <Image src={background} alt="Gallery 3" className="w-full h-full object-cover" />
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
     </main>
   );
 }
