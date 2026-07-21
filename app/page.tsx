@@ -3,7 +3,7 @@
 import { useSearchParams } from "next/navigation";
 import background from "@/app/images/hold-gazing.webp";
 import Image from "next/image";
-import { MapPin, ChevronDown, ChevronUp, Copy, CheckCircle, XCircle } from "lucide-react";
+import { MapPin, ChevronDown, ChevronUp, Copy, CheckCircle, XCircle, MessageCircle, Camera } from "lucide-react";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
 
@@ -293,7 +293,6 @@ export default function Home() {
       <section
         id="section-6"
         className="relative w-full max-w-md min-h-screen overflow-hidden text-slate-900 shrink-0 z-20 bg-slate-50">
-        
         {/* Background Image dengan Overlay Gradient memudar ke putih di bagian bawah */}
         <div className="absolute inset-0 z-0 h-[70vh]">
           <Image src={background} alt="akad nikah" className="h-full w-full object-cover" />
@@ -318,7 +317,6 @@ export default function Home() {
             viewport={{ once: true }}
             transition={{ duration: 1, delay: 0.2 }}
             className="space-y-6 flex flex-col items-start">
-            
             <div className="space-y-1">
               <p className="font-bold text-sm tracking-wide text-slate-800">MINGGU, 31 DESEMBER 2025</p>
               <p className="text-sm text-slate-700">Pukul : 10.00 WIB - Selesai</p>
@@ -342,7 +340,6 @@ export default function Home() {
       <section
         id="section-7"
         className="relative w-full max-w-md min-h-screen overflow-hidden text-slate-900 shrink-0 z-20 bg-slate-50">
-        
         {/* Background Image dengan Overlay Gradient memudar ke putih di bagian bawah */}
         <div className="absolute inset-0 z-0 h-[70vh]">
           <Image src={background} alt="resepsi nikah" className="h-full w-full object-cover" />
@@ -367,7 +364,6 @@ export default function Home() {
             viewport={{ once: true }}
             transition={{ duration: 1, delay: 0.2 }}
             className="space-y-6 flex flex-col items-end">
-            
             <div className="space-y-1">
               <p className="font-bold text-sm tracking-wide text-slate-800">MINGGU, 31 DESEMBER 2025</p>
               <p className="text-sm text-slate-700">Pukul : 10.00 WIB - Selesai</p>
@@ -391,7 +387,6 @@ export default function Home() {
       <section
         id="section-8"
         className="relative w-full max-w-md bg-slate-50 text-slate-800 flex flex-col items-center pt-24 pb-24 z-20 shrink-0">
-        
         <motion.h2
           className="text-3xl font-serif tracking-widest uppercase mb-12"
           initial={{ opacity: 0, y: 20 }}
@@ -408,14 +403,17 @@ export default function Home() {
           transition={{ duration: 0.8 }}
           className="flex flex-col items-center w-full px-6">
           <div className="h-20 w-[1px] bg-slate-400 mb-6" />
-          <h3 className="text-4xl mb-8" style={{ fontFamily: "cursive" }}>Awal Pertemuan</h3>
-          
+          <h3 className="text-4xl mb-8" style={{ fontFamily: "cursive" }}>
+            Awal Pertemuan
+          </h3>
+
           <div className="w-full aspect-[3/4] relative overflow-hidden shadow-lg rounded-sm">
             <Image src={background} alt="Awal Pertemuan" className="w-full h-full object-cover" />
           </div>
 
           <p className="text-center text-sm leading-relaxed text-slate-600 mt-8 px-2">
-            Kantor menjadi saksi bisu atas pertemuan pertama kami, bekerja di bidang yang sama dan lokasi yang sama membuat frekuensi pertemuan yang tinggi acap kali membuat kami lebih sering berbincang.
+            Kantor menjadi saksi bisu atas pertemuan pertama kami, bekerja di bidang yang sama dan lokasi yang sama
+            membuat frekuensi pertemuan yang tinggi acap kali membuat kami lebih sering berbincang.
           </p>
           <p className="font-serif tracking-widest text-slate-500 mt-4">- 2018 -</p>
         </motion.div>
@@ -428,14 +426,17 @@ export default function Home() {
           transition={{ duration: 0.8 }}
           className="flex flex-col items-center w-full px-6 mt-4">
           <div className="h-20 w-[1px] bg-slate-400 mb-6" />
-          <h3 className="text-4xl mb-8" style={{ fontFamily: "cursive" }}>Lamaran</h3>
-          
+          <h3 className="text-4xl mb-8" style={{ fontFamily: "cursive" }}>
+            Lamaran
+          </h3>
+
           <div className="w-full aspect-[3/4] relative overflow-hidden shadow-lg rounded-sm">
             <Image src={background} alt="Lamaran" className="w-full h-full object-cover" />
           </div>
 
           <p className="text-center text-sm leading-relaxed text-slate-600 mt-8 px-2">
-            Setelah perjalanan panjang mengenal satu sama lain, kami memutuskan untuk melangkah ke jenjang yang lebih serius dengan memohon doa restu dari kedua keluarga.
+            Setelah perjalanan panjang mengenal satu sama lain, kami memutuskan untuk melangkah ke jenjang yang lebih
+            serius dengan memohon doa restu dari kedua keluarga.
           </p>
           <p className="font-serif tracking-widest text-slate-500 mt-4">- 2025 -</p>
         </motion.div>
@@ -448,36 +449,38 @@ export default function Home() {
           transition={{ duration: 0.8 }}
           className="flex flex-col items-center w-full px-6 mt-4">
           <div className="h-20 w-[1px] bg-slate-400 mb-6" />
-          <h3 className="text-4xl mb-8" style={{ fontFamily: "cursive" }}>Pernikahan</h3>
-          
+          <h3 className="text-4xl mb-8" style={{ fontFamily: "cursive" }}>
+            Pernikahan
+          </h3>
+
           <div className="w-full aspect-[3/4] relative overflow-hidden shadow-lg rounded-sm">
             <Image src={background} alt="Pernikahan" className="w-full h-full object-cover" />
           </div>
 
           <p className="text-center text-sm leading-relaxed text-slate-600 mt-8 px-2">
-            Hari yang paling dinanti akhirnya tiba. Mengikat janji suci sehidup semati, untuk membangun keluarga kecil yang sakinah, mawaddah, warahmah bersama.
+            Hari yang paling dinanti akhirnya tiba. Mengikat janji suci sehidup semati, untuk membangun keluarga kecil
+            yang sakinah, mawaddah, warahmah bersama.
           </p>
           <p className="font-serif tracking-widest text-slate-500 mt-4">- 2026 -</p>
         </motion.div>
-
       </section>
 
       {/* Section 9 (Our Gallery) */}
       <section
         id="section-9"
         className="relative w-full max-w-md bg-white text-slate-800 flex flex-col items-center pt-24 pb-24 z-20 shrink-0">
-        
         {/* Title */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           className="flex flex-col items-center mb-12 relative">
-          
           {/* Efek coretan cat di belakang teks */}
           <div className="absolute -top-3 left-0 w-24 h-10 bg-slate-300/50 -rotate-6 rounded-md blur-[1px]" />
-          
-          <span className="text-sm font-serif tracking-widest uppercase mb-[-12px] z-10 relative text-slate-600">Our</span>
+
+          <span className="text-sm font-serif tracking-widest uppercase mb-[-12px] z-10 relative text-slate-600">
+            Our
+          </span>
           <h2 className="text-7xl font-light drop-shadow-sm relative z-10" style={{ fontFamily: "cursive" }}>
             Gallery
           </h2>
@@ -521,103 +524,104 @@ export default function Home() {
       <section
         id="section-10"
         className="relative w-full max-w-md bg-[#0b2848] text-white flex flex-col items-center pt-24 pb-24 z-20 shrink-0 min-h-screen">
-        
         {/* Kontainer Kartu Hadiah */}
         <div className="w-[85%] bg-white text-slate-800 rounded-lg shadow-xl overflow-hidden mt-8">
-           
-           {/* Header / Foto */}
-           <div className="relative w-full aspect-[4/3]">
-              <Image src={background} alt="Wedding Gift" className="w-full h-full object-cover" />
-              {/* Overlay gelap agar teks terbaca */}
-              <div className="absolute inset-0 bg-black/20" />
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-white text-4xl drop-shadow-lg font-light text-center w-full" style={{ fontFamily: "cursive" }}>
-                 Wedding Gift
-              </div>
-           </div>
+          {/* Header / Foto */}
+          <div className="relative w-full aspect-[4/3]">
+            <Image src={background} alt="Wedding Gift" className="w-full h-full object-cover" />
+            {/* Overlay gelap agar teks terbaca */}
+            <div className="absolute inset-0 bg-black/20" />
+            <div
+              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-white text-4xl drop-shadow-lg font-light text-center w-full"
+              style={{ fontFamily: "cursive" }}>
+              Wedding Gift
+            </div>
+          </div>
 
-           {/* Deskripsi */}
-           <div className="p-6 flex flex-col items-center text-center space-y-6">
-              <p className="text-xs leading-relaxed opacity-80 text-slate-600">
-                 Doa restu keluarga sahabat, serta rekan-rekan semua di pernikahan kami sudah sangat cukup sebagai hadiah terindah. Namun jika Bapak/Ibu/Saudara/i ingin memberikan tanda kasih untuk kami, dapat melalui :
-              </p>
-              
-              <button 
-                 onClick={() => setIsGiftOpen(!isGiftOpen)}
-                 className="flex items-center gap-2 bg-[#0b2848] text-white px-6 py-3 rounded-md text-sm font-medium shadow-md transition active:scale-95 hover:bg-[#0b2848]/90">
-                 Lihat Rekening
-                 {isGiftOpen ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
-              </button>
-           </div>
-           
-           {/* Area Dropdown Rekening & Alamat */}
-           <AnimatePresence>
-             {isGiftOpen && (
-               <motion.div
-                 initial={{ height: 0, opacity: 0 }}
-                 animate={{ height: "auto", opacity: 1 }}
-                 exit={{ height: 0, opacity: 0 }}
-                 transition={{ duration: 0.3 }}
-                 className="px-6 pb-6 space-y-6 flex flex-col items-center overflow-hidden">
-                 
-                 <div className="w-full h-px bg-slate-200 mb-2" />
+          {/* Deskripsi */}
+          <div className="p-6 flex flex-col items-center text-center space-y-6">
+            <p className="text-xs leading-relaxed opacity-80 text-slate-600">
+              Doa restu keluarga sahabat, serta rekan-rekan semua di pernikahan kami sudah sangat cukup sebagai hadiah
+              terindah. Namun jika Bapak/Ibu/Saudara/i ingin memberikan tanda kasih untuk kami, dapat melalui :
+            </p>
 
-                 {/* Kartu Bank Mandiri */}
-                 <div className="w-full bg-slate-100 rounded-xl p-4 shadow-sm border border-slate-200 relative overflow-hidden">
-                    <div className="text-left">
-                       <p className="font-bold text-slate-700 mb-4 text-sm tracking-widest">mandiri</p>
-                       <p className="font-mono text-lg font-bold text-slate-800 tracking-widest mb-4">0000000000</p>
-                       <p className="text-[10px] text-slate-500 mb-1 uppercase tracking-wider">Atas Nama</p>
-                       <p className="font-bold text-xs text-slate-700 uppercase">NAMA PEMILIK REKENING</p>
-                    </div>
-                    <button className="absolute bottom-4 right-4 bg-[#0b2848] text-white p-2 rounded-md shadow hover:bg-[#0b2848]/80 transition active:scale-95">
-                       <Copy size={16} />
-                    </button>
-                 </div>
+            <button
+              onClick={() => setIsGiftOpen(!isGiftOpen)}
+              className="flex items-center gap-2 bg-[#0b2848] text-white px-6 py-3 rounded-md text-sm font-medium shadow-md transition active:scale-95 hover:bg-[#0b2848]/90">
+              Lihat Rekening
+              {isGiftOpen ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+            </button>
+          </div>
 
-                 {/* Kartu Bank BJB */}
-                 <div className="w-full bg-slate-100 rounded-xl p-4 shadow-sm border border-slate-200 relative overflow-hidden">
-                    <div className="text-left">
-                       <p className="font-bold text-[#00A1E0] mb-4 text-sm tracking-widest">bank bjb</p>
-                       <p className="font-mono text-lg font-bold text-slate-800 tracking-widest mb-4">0000000000</p>
-                       <p className="text-[10px] text-slate-500 mb-1 uppercase tracking-wider">Atas Nama</p>
-                       <p className="font-bold text-xs text-slate-700 uppercase">NAMA PEMILIK REKENING</p>
-                    </div>
-                    <button className="absolute bottom-4 right-4 bg-[#0b2848] text-white p-2 rounded-md shadow hover:bg-[#0b2848]/80 transition active:scale-95">
-                       <Copy size={16} />
-                    </button>
-                 </div>
+          {/* Area Dropdown Rekening & Alamat */}
+          <AnimatePresence>
+            {isGiftOpen && (
+              <motion.div
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: "auto", opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                transition={{ duration: 0.3 }}
+                className="px-6 pb-6 space-y-6 flex flex-col items-center overflow-hidden">
+                <div className="w-full h-px bg-slate-200 mb-2" />
 
-                 <h3 className="font-serif text-lg tracking-widest mt-6">Kirim Hadiah Fisik</h3>
-                 
-                 {/* Alamat Fisik */}
-                 <div className="w-full bg-slate-100 rounded-xl p-4 shadow-sm border border-slate-200 relative">
-                    <p className="text-xs text-slate-600 leading-relaxed text-left pr-10">
-                       Jl. Jend. Sudirman No.1RT 1/RW.4, Karet Semanggi, Setiabudi, Jakarta Selatan 12930
-                    </p>
-                    <button className="absolute top-1/2 -translate-y-1/2 right-4 bg-[#0b2848] text-white p-2 rounded-md shadow hover:bg-[#0b2848]/80 transition active:scale-95">
-                       <Copy size={16} />
-                    </button>
-                 </div>
+                {/* Kartu Bank Mandiri */}
+                <div className="w-full bg-slate-100 rounded-xl p-4 shadow-sm border border-slate-200 relative overflow-hidden">
+                  <div className="text-left">
+                    <p className="font-bold text-slate-700 mb-4 text-sm tracking-widest">mandiri</p>
+                    <p className="font-mono text-lg font-bold text-slate-800 tracking-widest mb-4">0000000000</p>
+                    <p className="text-[10px] text-slate-500 mb-1 uppercase tracking-wider">Atas Nama</p>
+                    <p className="font-bold text-xs text-slate-700 uppercase">NAMA PEMILIK REKENING</p>
+                  </div>
+                  <button className="absolute bottom-4 right-4 bg-[#0b2848] text-white p-2 rounded-md shadow hover:bg-[#0b2848]/80 transition active:scale-95">
+                    <Copy size={16} />
+                  </button>
+                </div>
 
-               </motion.div>
-             )}
-           </AnimatePresence>
+                {/* Kartu Bank BJB */}
+                <div className="w-full bg-slate-100 rounded-xl p-4 shadow-sm border border-slate-200 relative overflow-hidden">
+                  <div className="text-left">
+                    <p className="font-bold text-[#00A1E0] mb-4 text-sm tracking-widest">bank bjb</p>
+                    <p className="font-mono text-lg font-bold text-slate-800 tracking-widest mb-4">0000000000</p>
+                    <p className="text-[10px] text-slate-500 mb-1 uppercase tracking-wider">Atas Nama</p>
+                    <p className="font-bold text-xs text-slate-700 uppercase">NAMA PEMILIK REKENING</p>
+                  </div>
+                  <button className="absolute bottom-4 right-4 bg-[#0b2848] text-white p-2 rounded-md shadow hover:bg-[#0b2848]/80 transition active:scale-95">
+                    <Copy size={16} />
+                  </button>
+                </div>
 
+                <h3 className="font-serif text-lg tracking-widest mt-6">Kirim Hadiah Fisik</h3>
+
+                {/* Alamat Fisik */}
+                <div className="w-full bg-slate-100 rounded-xl p-4 shadow-sm border border-slate-200 relative">
+                  <p className="text-xs text-slate-600 leading-relaxed text-left pr-10">
+                    Jl. Jend. Sudirman No.1RT 1/RW.4, Karet Semanggi, Setiabudi, Jakarta Selatan 12930
+                  </p>
+                  <button className="absolute top-1/2 -translate-y-1/2 right-4 bg-[#0b2848] text-white p-2 rounded-md shadow hover:bg-[#0b2848]/80 transition active:scale-95">
+                    <Copy size={16} />
+                  </button>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
       </section>
 
       {/* WRAPPER SECTION 11 & 12 */}
       {/* Menggunakan teknik yang sama dengan Section 4 & 5 agar background sticky terkurung rapi */}
       <div className="relative w-full flex flex-col items-center z-10">
-
         {/* Local Sticky Background untuk Section 12 */}
         <div className="absolute inset-0 mx-auto w-full max-w-md z-0">
           <div className="sticky top-0 w-full h-screen overflow-hidden">
             {/* Background Dasar (terlihat setelah layer atas bergeser) */}
             <div className="absolute inset-0 z-0 bg-slate-900">
-              <Image src={background} alt="background dasar 12" className="h-full w-full object-cover opacity-40 grayscale" />
+              <Image
+                src={background}
+                alt="background dasar 12"
+                className="h-full w-full object-cover opacity-40 grayscale"
+              />
             </div>
-            
+
             {/* Background Utama (bergeser ke kiri saat Section 12 muncul) */}
             <motion.div
               className="absolute inset-0 z-10"
@@ -634,55 +638,56 @@ export default function Home() {
         <section
           id="section-11"
           className="relative w-full max-w-md bg-slate-50 text-slate-800 flex flex-col items-center pt-24 pb-32 z-20 shrink-0 min-h-screen">
-          
           <div className="w-[85%] bg-white rounded-lg shadow-xl p-8 flex flex-col space-y-6 relative overflow-hidden border border-slate-100">
-             <h2 className="text-3xl font-bold text-slate-800 leading-tight">
-               RSVP <br/>
-               <span className="font-light text-xl text-slate-600">Doa & Ucapan</span>
-             </h2>
-             <p className="text-xs text-slate-500 leading-relaxed pr-4">
-               Doakan dan berikan ucapan kepada kedua mempelai pada hari pernikahan.
-             </p>
+            <h2 className="text-3xl font-bold text-slate-800 leading-tight">
+              RSVP <br />
+              <span className="font-light text-xl text-slate-600">Doa & Ucapan</span>
+            </h2>
+            <p className="text-xs text-slate-500 leading-relaxed pr-4">
+              Doakan dan berikan ucapan kepada kedua mempelai pada hari pernikahan.
+            </p>
 
-             <div className="flex flex-col gap-4 w-full pt-4">
-                <input 
-                  type="text" 
-                  placeholder="Masukkan Nama Anda..." 
-                  value={rsvpName}
-                  onChange={(e) => setRsvpName(e.target.value)}
-                  className="w-full px-4 py-3 rounded-md border border-slate-200 bg-slate-50 text-sm text-slate-700 outline-none focus:border-slate-400 transition"
-                />
-                <textarea 
-                  placeholder="Berikan doa & ucapan (Opsional)..." 
-                  value={rsvpMessage}
-                  onChange={(e) => setRsvpMessage(e.target.value)}
-                  rows={3}
-                  className="w-full px-4 py-3 rounded-md border border-slate-200 bg-slate-50 text-sm text-slate-700 outline-none focus:border-slate-400 transition resize-none"
-                />
-                <div className="flex gap-4 w-full">
-                  <a 
-                    href={`https://wa.me/6281234567890?text=Halo,%20saya%20*${encodeURIComponent(rsvpName.trim() || "Tamu")}*%20ingin%20mengkonfirmasi%20bahwa%20saya%20*HADIR*%20pada%20acara%20pernikahan%20Anggi%20%26%20Dwi.${rsvpMessage.trim() ? `%0A%0ADoa%20%26%20Ucapan:%0A_${encodeURIComponent(rsvpMessage.trim())}_` : ""}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex-1 flex flex-col items-center justify-center gap-3 bg-slate-50 border border-slate-200 hover:bg-slate-100 text-slate-700 py-5 rounded-md shadow-sm transition active:scale-95">
-                     <CheckCircle size={24} className="text-slate-400 stroke-[1.5]" />
-                     <span className="text-[10px] font-bold uppercase tracking-widest text-slate-600">Hadir</span>
-                  </a>
+            <div className="flex flex-col gap-4 w-full pt-4">
+              <input
+                type="text"
+                placeholder="Masukkan Nama Anda..."
+                value={rsvpName}
+                onChange={(e) => setRsvpName(e.target.value)}
+                className="w-full px-4 py-3 rounded-md border border-slate-200 bg-slate-50 text-sm text-slate-700 outline-none focus:border-slate-400 transition"
+              />
+              <textarea
+                placeholder="Berikan doa & ucapan (Opsional)..."
+                value={rsvpMessage}
+                onChange={(e) => setRsvpMessage(e.target.value)}
+                rows={3}
+                className="w-full px-4 py-3 rounded-md border border-slate-200 bg-slate-50 text-sm text-slate-700 outline-none focus:border-slate-400 transition resize-none"
+              />
+              <div className="flex gap-4 w-full">
+                <a
+                  href={`https://wa.me/6281234567890?text=Halo,%20saya%20*${encodeURIComponent(rsvpName.trim() || "Tamu")}*%20ingin%20mengkonfirmasi%20bahwa%20saya%20*HADIR*%20pada%20acara%20pernikahan%20Anggi%20%26%20Dwi.${rsvpMessage.trim() ? `%0A%0ADoa%20%26%20Ucapan:%0A_${encodeURIComponent(rsvpMessage.trim())}_` : ""}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 flex flex-col items-center justify-center gap-3 bg-slate-50 border border-slate-200 hover:bg-slate-100 text-slate-700 py-5 rounded-md shadow-sm transition active:scale-95">
+                  <CheckCircle size={24} className="text-slate-400 stroke-[1.5]" />
+                  <span className="text-[10px] font-bold uppercase tracking-widest text-slate-600">Hadir</span>
+                </a>
 
-                  <a 
-                    href={`https://wa.me/6281234567890?text=Halo,%20saya%20*${encodeURIComponent(rsvpName.trim() || "Tamu")}*%20ingin%20mengkonfirmasi%20bahwa%20saya%20*TIDAK%20HADIR*%20pada%20acara%20pernikahan%20Anggi%20%26%20Dwi.%20Selamat%20ya!${rsvpMessage.trim() ? `%0A%0ADoa%20%26%20Ucapan:%0A_${encodeURIComponent(rsvpMessage.trim())}_` : ""}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex-1 flex flex-col items-center justify-center gap-3 bg-slate-50 border border-slate-200 hover:bg-slate-100 text-slate-700 py-5 rounded-md shadow-sm transition active:scale-95">
-                     <XCircle size={24} className="text-slate-400 stroke-[1.5]" />
-                     <span className="text-[10px] font-bold uppercase tracking-widest text-slate-600 text-center">Tidak Hadir</span>
-                  </a>
-                </div>
-             </div>
+                <a
+                  href={`https://wa.me/6281234567890?text=Halo,%20saya%20*${encodeURIComponent(rsvpName.trim() || "Tamu")}*%20ingin%20mengkonfirmasi%20bahwa%20saya%20*TIDAK%20HADIR*%20pada%20acara%20pernikahan%20Anggi%20%26%20Dwi.%20Selamat%20ya!${rsvpMessage.trim() ? `%0A%0ADoa%20%26%20Ucapan:%0A_${encodeURIComponent(rsvpMessage.trim())}_` : ""}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 flex flex-col items-center justify-center gap-3 bg-slate-50 border border-slate-200 hover:bg-slate-100 text-slate-700 py-5 rounded-md shadow-sm transition active:scale-95">
+                  <XCircle size={24} className="text-slate-400 stroke-[1.5]" />
+                  <span className="text-[10px] font-bold uppercase tracking-widest text-slate-600 text-center">
+                    Tidak Hadir
+                  </span>
+                </a>
+              </div>
+            </div>
 
-             <div className="pt-6 border-t border-slate-100 mt-6">
-               <p className="text-xs text-slate-400 italic">Comments are closed</p>
-             </div>
+            <div className="pt-6 border-t border-slate-100 mt-6">
+              <p className="text-xs text-slate-400 italic">Comments are closed</p>
+            </div>
           </div>
         </section>
 
@@ -691,19 +696,19 @@ export default function Home() {
         <section
           id="section-12"
           className="relative w-full max-w-md min-h-screen flex-shrink-0 z-10 flex flex-col items-center justify-center text-white px-10 text-center pb-20">
-          
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             onViewportEnter={() => setIsSec12InView(true)}
             onViewportLeave={(entry: any) => {
-               if (entry?.boundingClientRect.top > 0) setIsSec12InView(false);
+              if (entry?.boundingClientRect.top > 0) setIsSec12InView(false);
             }}
             viewport={{ margin: "-40% 0px -40% 0px" }}
             transition={{ duration: 1, delay: 0.3 }}
             className="z-20">
             <p className="text-sm font-medium leading-relaxed drop-shadow-lg mb-8">
-              "Semoga Allah memberkahimu dan memberkahi apa yang menjadi tanggung jawabmu, serta menyatukan kalian berdua dalam kebaikan."
+              "Semoga Allah memberkahimu dan memberkahi apa yang menjadi tanggung jawabmu, serta menyatukan kalian
+              berdua dalam kebaikan."
             </p>
             <p className="text-xs font-bold drop-shadow-lg opacity-90">
               (HR. Ahmad, at-Tirmidzi, an-Nasa'i, Abu Dawud, dan Ibnu Majah)
@@ -711,8 +716,64 @@ export default function Home() {
           </motion.div>
         </section>
 
+        {/* Section 13 (Thanks) */}
+        {/* Masih di dalam wrapper agar background biru sticky tetap terlihat */}
+        <section
+          id="section-13"
+          className="relative w-full max-w-md min-h-screen flex-shrink-0 z-10 flex flex-col items-center justify-center text-white px-8 text-center pb-20">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-20% 0px" }}
+            transition={{ duration: 1 }}
+            className="z-20 flex flex-col items-center space-y-6">
+            <h2 className="text-6xl font-light mb-2 drop-shadow-lg" style={{ fontFamily: "cursive" }}>
+              Anggi &amp; Dwi
+            </h2>
+
+            <p className="text-xs font-medium leading-relaxed drop-shadow-md px-4">
+              Merupakan kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu
+              kepada kami.
+            </p>
+
+            <p className="text-xs font-medium leading-relaxed drop-shadow-md">
+              Atas kehadiran dan doa restunya, kami mengucapkan terima kasih.
+            </p>
+
+            <p className="text-sm font-bold drop-shadow-md pt-2">Terima Kasih.</p>
+          </motion.div>
+        </section>
       </div>
 
+      {/* Section 14 (Footer) */}
+      {/* Di luar wrapper dengan background solid, sehingga sticky background akan ikut scroll naik */}
+      <section
+        id="section-14"
+        className="relative w-full max-w-md bg-[#0b2848] text-white flex flex-col items-center justify-center py-16 z-20 shrink-0 border-t border-white/10">
+        <p className="text-xs text-slate-300 mb-8 opacity-80">Made With Love by : alqisa.com</p>
+
+        <div className="flex flex-col items-center mb-8">
+          <div className="text-5xl font-bold font-sans tracking-tighter flex items-center justify-center">
+            a<span className="text-3xl mt-1">i</span>
+          </div>
+          <div className="text-[9px] tracking-widest mt-2 text-slate-300 uppercase">Alqisa Invitation</div>
+        </div>
+
+        <div className="flex gap-4 mb-8">
+          <a
+            href="#"
+            className="p-2 border border-slate-400 rounded-full text-slate-300 hover:text-white hover:bg-white/10 transition">
+            <MessageCircle size={18} />
+          </a>
+          <a
+            href="#"
+            className="p-2 border border-slate-400 rounded-full text-slate-300 hover:text-white hover:bg-white/10 transition">
+            <Camera size={18} />
+          </a>
+        </div>
+
+        <p className="text-[10px] text-slate-400 opacity-60">Alqisa Invitation</p>
+      </section>
     </main>
   );
 }
