@@ -284,6 +284,105 @@ export default function Home() {
           </div>
         </section>
       </div>
+
+      {/* Section 6 (Akad Nikah) */}
+      <section
+        id="section-6"
+        className="relative w-full max-w-md min-h-screen overflow-hidden text-slate-900 shrink-0 z-20 bg-slate-50">
+        
+        {/* Background Image dengan Overlay Gradient memudar ke putih di bagian bawah */}
+        <div className="absolute inset-0 z-0 h-[70vh]">
+          <Image src={background} alt="akad nikah" className="h-full w-full object-cover" />
+          <div className="absolute inset-0 bg-linear-to-t from-slate-50 via-slate-50/50 to-transparent" />
+        </div>
+
+        {/* Konten Text */}
+        <div className="relative z-10 flex flex-col items-start justify-end min-h-screen pb-20 px-8 text-left space-y-8">
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1 }}
+            className="text-6xl font-light drop-shadow-sm"
+            style={{ fontFamily: "cursive" }}>
+            Akad Nikah
+          </motion.h2>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1, delay: 0.2 }}
+            className="space-y-6 flex flex-col items-start">
+            
+            <div className="space-y-1">
+              <p className="font-bold text-sm tracking-wide text-slate-800">MINGGU, 31 DESEMBER 2025</p>
+              <p className="text-sm text-slate-700">Pukul : 10.00 WIB - Selesai</p>
+            </div>
+
+            <div className="space-y-1">
+              <p className="font-bold text-sm tracking-wide text-slate-800">KEDIAMAN MEMPELAI WANITA</p>
+              <p className="text-xs opacity-80 leading-relaxed text-slate-700 max-w-[280px]">
+                Jl. Jend. Sudirman No.1RT 1/RW.4, Karet Semanggi, Setiabudi, Jakarta Selatan 12930
+              </p>
+            </div>
+
+            <button className="flex items-center justify-center gap-2 rounded-md bg-white px-8 py-3 text-sm font-medium text-slate-800 shadow-md border border-slate-200 transition active:scale-95 hover:bg-slate-50 mt-2">
+              <MapPin size={16} /> Buka Maps
+            </button>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Section 7 (Resepsi Nikah) */}
+      <section
+        id="section-7"
+        className="relative w-full max-w-md min-h-screen overflow-hidden text-slate-900 shrink-0 z-20 bg-slate-50">
+        
+        {/* Background Image dengan Overlay Gradient memudar ke putih di bagian bawah */}
+        <div className="absolute inset-0 z-0 h-[70vh]">
+          <Image src={background} alt="resepsi nikah" className="h-full w-full object-cover" />
+          <div className="absolute inset-0 bg-linear-to-t from-slate-50 via-slate-50/50 to-transparent" />
+        </div>
+
+        {/* Konten Text */}
+        <div className="relative z-10 flex flex-col items-end justify-end min-h-screen pb-20 px-8 text-right space-y-8">
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1 }}
+            className="text-6xl font-light drop-shadow-sm"
+            style={{ fontFamily: "cursive" }}>
+            Resepsi Nikah
+          </motion.h2>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1, delay: 0.2 }}
+            className="space-y-6 flex flex-col items-end">
+            
+            <div className="space-y-1">
+              <p className="font-bold text-sm tracking-wide text-slate-800">MINGGU, 31 DESEMBER 2025</p>
+              <p className="text-sm text-slate-700">Pukul : 10.00 WIB - Selesai</p>
+            </div>
+
+            <div className="space-y-1">
+              <p className="font-bold text-sm tracking-wide text-slate-800">KEDIAMAN MEMPELAI WANITA</p>
+              <p className="text-xs opacity-80 leading-relaxed text-slate-700 max-w-[280px]">
+                Jl. Jend. Sudirman No.1RT 1/RW.4, Karet Semanggi, Setiabudi, Jakarta Selatan 12930
+              </p>
+            </div>
+
+            <button className="flex items-center justify-center gap-2 rounded-md bg-white px-8 py-3 text-sm font-medium text-slate-800 shadow-md border border-slate-200 transition active:scale-95 hover:bg-slate-50 mt-2">
+              <MapPin size={16} /> Buka Maps
+            </button>
+          </motion.div>
+        </div>
+      </section>
+
     </main>
   );
 }
