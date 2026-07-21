@@ -1,63 +1,73 @@
+"use client";
+
+import { useSearchParams } from "next/navigation";
+import background from "@/app/images/hold-gazing.webp";
 import Image from "next/image";
+import { MapPin } from "lucide-react";
 
 export default function Home() {
+  const searchParams = useSearchParams();
+
+  const to = searchParams.get("to");
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white sm:items-start">
-        <Image
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="min-h-screen bg-black flex justify-center">
+      {/* Mobile Container */}
+      <section className="relative w-full max-w-md min-h-screen overflow-hidden text-white">
+        {/* Background */}
+        <div className="absolute inset-0">
+          <Image src={background} alt="anggi dan dwi" className="h-full w-full object-cover opacity-40" />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04]  md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        {/* Content */}
+        <div className="relative z-10 flex min-h-screen flex-col px-6 py-8">
+          {/* Top Info */}
+          <div className="flex justify-between items-center text-[11px] font-medium opacity-90">
+            <span>27 September 2026</span>
+
+            <span>Wedding Invitation</span>
+
+            <span className="flex gap-1 items-center">
+              <MapPin /> Jawa Barat
+            </span>
+          </div>
+
+          {/* Title */}
+          <h1 className="mt-5 text-center text-5xl font-light tracking-wide">The Wedding Of</h1>
+
+          {/* Spacer */}
+          <div className="flex-1"></div>
+
+          {/* Couple */}
+          <div className="text-center space-y-6">
+            <h2
+              className="text-5xl italic font-light"
+              style={{
+                fontFamily: "cursive"
+              }}>
+              Anggi & Dwi
+            </h2>
+
+            <div className="relative w-fit mx-auto">
+              <p className="absolute -top-3 -left-4" style={{ fontFamily: "cursive" }}>
+                Dear
+              </p>
+              <h3 className="relative text-4xl font-light">{to || "Tamu Undangan"}</h3>
+            </div>
+
+            <p className="text-xs leading-6 opacity-80 px-3">
+              Teriring Rasa Syukur Dan Mengharap Ridho Allah Subhanahu Wa Ta'ala, Kami Mengundang Bapak/Ibu/Saudara/i
+              Untuk Hadir Pada Acara Pernikahan Kami.
+            </p>
+
+            <button className="rounded bg-white px-8 py-3 text-black shadow-lg transition active:scale-95">
+              Buka Undangan
+            </button>
+          </div>
+
+          <div className="h-10" />
         </div>
-      </main>
-    </div>
+      </section>
+    </main>
   );
 }
