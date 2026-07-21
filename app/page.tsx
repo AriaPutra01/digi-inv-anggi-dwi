@@ -32,16 +32,24 @@ export default function Home() {
       className={`bg-black flex flex-col items-center w-full transition-all ${
         isOpen ? "min-h-screen" : "h-screen overflow-hidden"
       }`}>
-      {/* Section 1: Cover / Sampul Depan (Parallax: tetep diam saat Section 2 naik) */}
-      <section className="sticky top-0 w-full max-w-md min-h-screen overflow-hidden text-white shrink-0 z-0">
-        {/* Background */}
+      {/* Global Fixed Background untuk Section 5 */}
+      <div className="fixed top-0 inset-x-0 mx-auto w-full max-w-md h-screen z-0">
+        {/* Diberi efek grayscale sementara agar terlihat berbeda dari Section 2. Nanti bisa diganti dengan foto lain */}
+        <Image
+          src={background}
+          alt="global fixed background"
+          className="h-full w-full object-cover grayscale opacity-90"
+        />
+        <div className="absolute inset-0 bg-white/40" />
+      </div>
+
+      {/* Section 1: Cover / Sampul Depan */}
+      <section className="relative w-full max-w-md min-h-screen overflow-hidden text-white shrink-0 z-20 bg-black">
         <div className="absolute inset-0">
           <Image src={background} alt="anggi dan dwi" className="h-full w-full object-cover opacity-40" priority />
         </div>
 
-        {/* Content */}
         <div className="relative z-10 flex min-h-screen flex-col px-6 py-8">
-          {/* Top Info */}
           <div className="flex justify-between items-center text-[11px] font-medium opacity-90">
             <span>27 September 2026</span>
             <span>Wedding Invitation</span>
@@ -50,174 +58,232 @@ export default function Home() {
             </span>
           </div>
 
-          {/* Title */}
           <h1 className="mt-5 text-center text-5xl font-light tracking-wide">The Wedding Of</h1>
           <div className="flex-1"></div>
 
-          {/* Couple */}
           <div className="text-center space-y-6">
             <h2 className="text-5xl italic font-light" style={{ fontFamily: "cursive" }}>
               Anggi & Dwi
             </h2>
-
             <div className="relative w-fit mx-auto">
               <p className="absolute -top-3 -left-4 text-sm" style={{ fontFamily: "cursive" }}>
                 Dear
               </p>
               <h3 className="relative text-3xl font-light">{to || "Tamu Undangan"}</h3>
             </div>
-
             <p className="text-xs leading-6 opacity-80 px-3">
               Teriring Rasa Syukur Dan Mengharap Ridho Allah Subhanahu Wa Ta'ala, Kami Mengundang Bapak/Ibu/Saudara/i
               Untuk Hadir Pada Acara Pernikahan Kami.
             </p>
-
             <button
               onClick={handleBukaUndangan}
               className="rounded bg-white px-8 py-3 text-black shadow-lg transition active:scale-95 text-sm font-medium">
               Buka Undangan
             </button>
           </div>
-
           <div className="h-10" />
         </div>
       </section>
 
-      {/* Section 2 (Wedding Date) */}
-      <section
-        id="section-2"
-        className="relative w-full max-w-md min-h-screen overflow-hidden text-white shrink-0 z-10 shadow-2xl">
-        {/* Background dasar Section 2 yang terlihat saat foto kedua bergeser ke kiri */}
-        <div className="absolute inset-0 z-0 bg-black">
-          <Image src={background} alt="background dasar" className="h-full w-full object-cover opacity-60" />
-        </div>
-
-        {/* Foto pertama (Full) yang bergeser ke kiri saat Section 2 muncul */}
-        <motion.div
-          initial={{ x: 0 }}
-          whileInView={{ x: "-100%" }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ delay: 0.5, duration: 1.5, ease: "easeInOut" }}
-          className="absolute inset-0 z-20">
-          <Image src={background} alt="foto pertama" className="h-full w-full object-cover" />
-        </motion.div>
-
-        {/* Foto kedua (Background) & Gradient Putih di Bawah - Bergeser ketika Section 3 discroll! */}
-        <motion.div
-          animate={{ x: isSec3InView ? "-100%" : "0%" }}
-          transition={{ duration: 1.2, ease: "easeInOut" }}
-          className="absolute inset-0 z-10 bg-zinc-900">
-          <Image src={background} alt="foto kedua" className="h-full w-full object-cover" />
-          <div className="absolute bottom-0 left-0 right-0 h-1/2 bg-linear-to-t from-black via-black/50 to-transparent pointer-events-none" />
-        </motion.div>
-
-        {/* Konten Text */}
-        <motion.div
-          initial={{ opacity: 0, y: 15 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ delay: 1.2, duration: 1.2, ease: "easeOut" }}
-          animate={{ opacity: isSec3InView ? 0 : 1, transition: { duration: 0.8 } }}
-          className="relative z-30 flex min-h-screen flex-col items-center justify-center p-8 text-center">
-          <div className="flex flex-col items-center justify-center">
-            <h2 className="text-6xl font-light drop-shadow-md" style={{ fontFamily: "cursive" }}>
-              Anggi & Dwi
-            </h2>
-            <div className="h-px w-48 bg-white/90 my-4 shadow-sm" />
-            <p className="tracking-[0.25em] text-sm font-medium drop-shadow-md">27 • 09 • 26</p>
+      {/* WRAPPER SECTION 2 & 3 */}
+      {/* Mengunci efek sticky Section 2 hanya sampai Section 3 selesai discroll */}
+      <div className="relative w-full flex flex-col items-center z-10">
+        {/* Section 2 (Wedding Date) */}
+        <section
+          id="section-2"
+          className="sticky top-0 w-full max-w-md min-h-screen overflow-hidden text-white shrink-0 z-10 shadow-2xl">
+          {/* Background dasar Section 2 yang terlihat saat foto kedua bergeser ke kiri */}
+          <div className="absolute inset-0 z-0 bg-black">
+            <Image src={background} alt="background dasar" className="h-full w-full object-cover opacity-60" />
           </div>
-        </motion.div>
-      </section>
 
-      {/* Section 3 (Profil Mempelai Wanita) */}
-      <section
-        id="section-3"
-        className="relative w-full max-w-md min-h-screen overflow-hidden text-slate-900 shrink-0 z-20">
-        {/* Full Background dengan Overlay Putih Transparan (Sedikit Saja) */}
-        <div className="absolute inset-0 z-0">
-          <Image src={background} alt="mempelai wanita full" className="h-full w-full object-cover" />
-          <div className="absolute inset-0 bg-white/30" />
-        </div>
-
-        {/* Trigger untuk Section 2 Background Slide */}
-        <motion.div
-          className="absolute inset-0 z-10 pointer-events-none"
-          onViewportEnter={() => setIsSec3InView(true)}
-          onViewportLeave={(entry: any) => {
-            // Rollback animasi kalau scroll balik ke atas
-            if (entry?.boundingClientRect.top > 0) setIsSec3InView(false);
-          }}
-          viewport={{ amount: 0.4 }} // Ter-trigger ketika 40% Section 3 terlihat
-        />
-
-        <div className="relative z-20 flex flex-col px-8 pt-24 min-h-screen">
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1 }}
-            className="text-6xl font-light mb-8 drop-shadow-sm"
-            style={{ fontFamily: "cursive" }}>
-            Aleeya Noor Amalia
-          </motion.h2>
-
+          {/* Foto pertama (Full) yang bergeser ke kiri saat Section 2 muncul */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ x: 0 }}
+            whileInView={{ x: "-100%" }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ delay: 0.5, duration: 1.5, ease: "easeInOut" }}
+            className="absolute inset-0 z-20">
+            <Image src={background} alt="foto pertama" className="h-full w-full object-cover" />
+          </motion.div>
+
+          {/* Foto kedua (Background) & Gradient Putih di Bawah - Bergeser ketika Section 3 discroll! */}
+          <motion.div
+            animate={{ x: isSec3InView ? "-100%" : "0%" }}
+            transition={{ duration: 1.2, ease: "easeInOut" }}
+            className="absolute inset-0 z-10 bg-zinc-900">
+            <Image src={background} alt="foto kedua" className="h-full w-full object-cover" />
+            <div className="absolute bottom-0 left-0 right-0 h-1/2 bg-linear-to-t from-black via-black/50 to-transparent pointer-events-none" />
+          </motion.div>
+
+          {/* Konten Text */}
+          <motion.div
+            initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1, delay: 0.2 }}
-            className="space-y-4">
-            <div>
-              <p className="font-bold text-sm mb-1 text-slate-900 drop-shadow-sm">Putri Kedua dari</p>
-              <p className="text-sm font-medium opacity-80 leading-relaxed text-slate-800 drop-shadow-sm">
-                Bapak Mempelai Wanita
-                <br />
-                &amp; Ibu Mempelai Wanita
-              </p>
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ delay: 1.2, duration: 1.2, ease: "easeOut" }}
+            animate={{ opacity: isSec3InView ? 0 : 1, transition: { duration: 0.8 } }}
+            className="relative z-30 flex min-h-screen flex-col items-center justify-center p-8 text-center">
+            <div className="flex flex-col items-center justify-center">
+              <h2 className="text-6xl font-light drop-shadow-md" style={{ fontFamily: "cursive" }}>
+                Anggi & Dwi
+              </h2>
+              <div className="h-px w-48 bg-white/90 my-4 shadow-sm" />
+              <p className="tracking-[0.25em] text-sm font-medium drop-shadow-md">27 • 09 • 26</p>
             </div>
           </motion.div>
-        </div>
-      </section>
+        </section>
 
-      {/* Section 4 (Profil Mempelai Pria) */}
-      <section
-        id="section-4"
-        className="relative w-full max-w-md min-h-screen overflow-hidden text-slate-900 shrink-0 z-20">
-        {/* Full Background dengan Overlay Putih Transparan (Sedikit Saja) */}
-        <div className="absolute inset-0 z-0">
-          <Image src={background} alt="mempelai pria full" className="h-full w-full object-cover" />
-          <div className="absolute inset-0 bg-white/30" />
-        </div>
+        {/* Section 3 (Profil Mempelai Wanita) */}
+        <section
+          id="section-3"
+          className="relative w-full max-w-md min-h-screen overflow-hidden text-slate-900 shrink-0 z-20 bg-black">
+          {/* Full Background dengan Overlay Putih Transparan */}
+          <div className="absolute inset-0 z-0">
+            <Image src={background} alt="mempelai wanita full" className="h-full w-full object-cover" />
+            <div className="absolute inset-0 bg-white/30" />
+          </div>
 
-        {/* Konten Section 4 (Rata Kanan) */}
-        <div className="relative z-20 flex flex-col items-end text-right px-8 pt-24 min-h-screen">
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1 }}
-            className="text-6xl font-light mb-8 drop-shadow-sm"
-            style={{ fontFamily: "cursive" }}>
-            Dwi [Nama]
-          </motion.h2>
-
+          {/* Trigger untuk Section 2 Background Slide */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1, delay: 0.2 }}
-            className="space-y-4">
-            <div>
-              <p className="font-bold text-sm mb-1 text-slate-900 drop-shadow-sm">Putra dari</p>
-              <p className="text-sm font-medium opacity-80 leading-relaxed text-slate-800 drop-shadow-sm">
-                Bapak Mempelai Pria
-                <br />
-                &amp; Ibu Mempelai Pria
-              </p>
-            </div>
-          </motion.div>
+            className="absolute inset-0 z-10 pointer-events-none"
+            onViewportEnter={() => setIsSec3InView(true)}
+            onViewportLeave={(entry: any) => {
+              // Rollback animasi kalau scroll balik ke atas
+              if (entry?.boundingClientRect.top > 0) setIsSec3InView(false);
+            }}
+            viewport={{ amount: 0.4 }}
+          />
+
+          <div className="relative z-20 flex flex-col px-8 pt-24 min-h-screen">
+            <motion.h2
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 1 }}
+              className="text-6xl font-light mb-8 drop-shadow-sm"
+              style={{ fontFamily: "cursive" }}>
+              Aleeya Noor Amalia
+            </motion.h2>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 1, delay: 0.2 }}
+              className="space-y-4">
+              <div>
+                <p className="font-bold text-sm mb-1 text-slate-900 drop-shadow-sm">Putri Kedua dari</p>
+                <p className="text-sm font-medium opacity-80 leading-relaxed text-slate-800 drop-shadow-sm">
+                  Bapak Mempelai Wanita
+                  <br />
+                  &amp; Ibu Mempelai Wanita
+                </p>
+              </div>
+            </motion.div>
+          </div>
+        </section>
+      </div>
+
+      {/* WRAPPER SECTION 4 & 5 */}
+      {/* Membungkus Section 4 dan 5 agar background parallax Section 5 bersifat lokal dan modular. */}
+      {/* Saat Section 4 naik, ia akan menutupi background sticky yang sedang naik. Begitu Section 4 selesai, background sticky sudah 'stay' di atas untuk Section 5. */}
+      <div className="relative w-full flex flex-col items-center z-10">
+        {/* Local Sticky Background untuk Section 5 */}
+        <div className="absolute inset-0 mx-auto w-full max-w-md z-0">
+          <div className="sticky top-0 w-full h-screen overflow-hidden">
+            {/* Diberi efek grayscale sementara agar terlihat berbeda dari Section 2. */}
+            <Image
+              src={background}
+              alt="background section 5"
+              className="h-full w-full object-cover grayscale opacity-90"
+            />
+            <div className="absolute inset-0 bg-white/40" />
+          </div>
         </div>
-      </section>
+
+        {/* Section 4 (Profil Mempelai Pria) */}
+        {/* Background hitam solid diperlukan agar menutupi background sticky di belakangnya selama proses scroll */}
+        <section
+          id="section-4"
+          className="relative w-full max-w-md min-h-screen overflow-hidden text-slate-900 shrink-0 z-20 bg-black">
+          {/* Full Background dengan Overlay Putih Transparan */}
+          <div className="absolute inset-0 z-0">
+            <Image src={background} alt="mempelai pria full" className="h-full w-full object-cover" />
+            <div className="absolute inset-0 bg-white/30" />
+          </div>
+
+          <div className="relative z-20 flex flex-col items-end text-right px-8 pt-24 min-h-screen">
+            <motion.h2
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 1 }}
+              className="text-6xl font-light mb-8 drop-shadow-sm"
+              style={{ fontFamily: "cursive" }}>
+              Dwi [Nama]
+            </motion.h2>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 1, delay: 0.2 }}
+              className="space-y-4">
+              <div>
+                <p className="font-bold text-sm mb-1 text-slate-900 drop-shadow-sm">Putra dari</p>
+                <p className="text-sm font-medium opacity-80 leading-relaxed text-slate-800 drop-shadow-sm">
+                  Bapak Mempelai Pria
+                  <br />
+                  &amp; Ibu Mempelai Pria
+                </p>
+              </div>
+            </motion.div>
+          </div>
+        </section>
+
+        {/* Section 5 (Quote & Countdown) */}
+        {/* Background transparan, sehingga memperlihatkan Local Sticky Background di z-0 saat discroll */}
+        <section id="section-5" className="relative w-full max-w-md min-h-screen shrink-0 z-10">
+          {/* Parallax Kotak (Card) yang muncul dari bawah layar */}
+          <div className="relative z-10 flex flex-col items-center px-6 pt-[20vh] pb-[20vh]">
+            <motion.div
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 1 }}
+              className="bg-white/70 backdrop-blur-md rounded-3xl p-8 shadow-xl text-slate-800 text-center w-full max-w-sm border border-white/40">
+              <p className="text-xs leading-relaxed opacity-90 mb-5 text-slate-700">
+                "Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu
+                sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih
+                dan sayang. Sungguh, pada yang demikian itu benar-benar terdapat tanda-tanda (kebesaran Allah) bagi kaum
+                yang berfikir."
+              </p>
+              <p className="font-bold text-xs mb-8 text-slate-800">(QS. Ar-Rum: 21)</p>
+
+              {/* Countdown */}
+              <div className="flex justify-center gap-6 text-center text-slate-900">
+                <div className="flex flex-col items-center">
+                  <span className="text-3xl font-light mb-1">00</span>
+                  <span className="text-[9px] tracking-widest uppercase opacity-70">Hari</span>
+                </div>
+                <div className="flex flex-col items-center">
+                  <span className="text-3xl font-light mb-1">00</span>
+                  <span className="text-[9px] tracking-widest uppercase opacity-70">Jam</span>
+                </div>
+                <div className="flex flex-col items-center">
+                  <span className="text-3xl font-light mb-1">00</span>
+                  <span className="text-[9px] tracking-widest uppercase opacity-70">Menit</span>
+                </div>
+                <div className="flex flex-col items-center">
+                  <span className="text-3xl font-light mb-1">00</span>
+                  <span className="text-[9px] tracking-widest uppercase opacity-70">Detik</span>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        </section>
+      </div>
     </main>
   );
 }
