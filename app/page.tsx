@@ -383,6 +383,81 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Section 8 (Our Love Story) */}
+      <section
+        id="section-8"
+        className="relative w-full max-w-md bg-slate-50 text-slate-800 flex flex-col items-center pt-24 pb-24 z-20 shrink-0">
+        
+        <motion.h2
+          className="text-3xl font-serif tracking-widest uppercase mb-12"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}>
+          Our Love Story
+        </motion.h2>
+
+        {/* Story 1: Awal Pertemuan */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.1 }}
+          transition={{ duration: 0.8 }}
+          className="flex flex-col items-center w-full px-6">
+          <div className="h-20 w-[1px] bg-slate-400 mb-6" />
+          <h3 className="text-4xl mb-8" style={{ fontFamily: "cursive" }}>Awal Pertemuan</h3>
+          
+          <div className="w-full aspect-[3/4] relative overflow-hidden shadow-lg rounded-sm">
+            <Image src={background} alt="Awal Pertemuan" className="w-full h-full object-cover" />
+          </div>
+
+          <p className="text-center text-sm leading-relaxed text-slate-600 mt-8 px-2">
+            Kantor menjadi saksi bisu atas pertemuan pertama kami, bekerja di bidang yang sama dan lokasi yang sama membuat frekuensi pertemuan yang tinggi acap kali membuat kami lebih sering berbincang.
+          </p>
+          <p className="font-serif tracking-widest text-slate-500 mt-4">- 2018 -</p>
+        </motion.div>
+
+        {/* Story 2: Lamaran */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.1 }}
+          transition={{ duration: 0.8 }}
+          className="flex flex-col items-center w-full px-6 mt-4">
+          <div className="h-20 w-[1px] bg-slate-400 mb-6" />
+          <h3 className="text-4xl mb-8" style={{ fontFamily: "cursive" }}>Lamaran</h3>
+          
+          <div className="w-full aspect-[3/4] relative overflow-hidden shadow-lg rounded-sm">
+            <Image src={background} alt="Lamaran" className="w-full h-full object-cover" />
+          </div>
+
+          <p className="text-center text-sm leading-relaxed text-slate-600 mt-8 px-2">
+            Setelah perjalanan panjang mengenal satu sama lain, kami memutuskan untuk melangkah ke jenjang yang lebih serius dengan memohon doa restu dari kedua keluarga.
+          </p>
+          <p className="font-serif tracking-widest text-slate-500 mt-4">- 2025 -</p>
+        </motion.div>
+
+        {/* Story 3: Pernikahan */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.1 }}
+          transition={{ duration: 0.8 }}
+          className="flex flex-col items-center w-full px-6 mt-4">
+          <div className="h-20 w-[1px] bg-slate-400 mb-6" />
+          <h3 className="text-4xl mb-8" style={{ fontFamily: "cursive" }}>Pernikahan</h3>
+          
+          <div className="w-full aspect-[3/4] relative overflow-hidden shadow-lg rounded-sm">
+            <Image src={background} alt="Pernikahan" className="w-full h-full object-cover" />
+          </div>
+
+          <p className="text-center text-sm leading-relaxed text-slate-600 mt-8 px-2">
+            Hari yang paling dinanti akhirnya tiba. Mengikat janji suci sehidup semati, untuk membangun keluarga kecil yang sakinah, mawaddah, warahmah bersama.
+          </p>
+          <p className="font-serif tracking-widest text-slate-500 mt-4">- 2026 -</p>
+        </motion.div>
+
+      </section>
+
     </main>
   );
 }
