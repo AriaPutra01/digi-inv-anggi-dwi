@@ -16,6 +16,7 @@ export default function Home() {
   const [isGiftOpen, setIsGiftOpen] = useState(false);
   const [rsvpName, setRsvpName] = useState("");
   const [rsvpMessage, setRsvpMessage] = useState("");
+  const [isSec12InView, setIsSec12InView] = useState(false);
 
   // Pastikan selalu mulai dari atas saat komponen dimuat (refresh)
   useEffect(() => {
@@ -605,61 +606,112 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Section 11 (RSVP & Ucapan) */}
-      <section
-        id="section-11"
-        className="relative w-full max-w-md bg-slate-50 text-slate-800 flex flex-col items-center pt-24 pb-32 z-20 shrink-0 min-h-screen">
-        
-        <div className="w-[85%] bg-white rounded-lg shadow-xl p-8 flex flex-col space-y-6 relative overflow-hidden border border-slate-100">
-           <h2 className="text-3xl font-bold text-slate-800 leading-tight">
-             RSVP <br/>
-             <span className="font-light text-xl text-slate-600">Doa & Ucapan</span>
-           </h2>
-           <p className="text-xs text-slate-500 leading-relaxed pr-4">
-             Doakan dan berikan ucapan kepada kedua mempelai pada hari pernikahan.
-           </p>
+      {/* WRAPPER SECTION 11 & 12 */}
+      {/* Menggunakan teknik yang sama dengan Section 4 & 5 agar background sticky terkurung rapi */}
+      <div className="relative w-full flex flex-col items-center z-10">
 
-           <div className="flex flex-col gap-4 w-full pt-4">
-              <input 
-                type="text" 
-                placeholder="Masukkan Nama Anda..." 
-                value={rsvpName}
-                onChange={(e) => setRsvpName(e.target.value)}
-                className="w-full px-4 py-3 rounded-md border border-slate-200 bg-slate-50 text-sm text-slate-700 outline-none focus:border-slate-400 transition"
-              />
-              <textarea 
-                placeholder="Berikan doa & ucapan (Opsional)..." 
-                value={rsvpMessage}
-                onChange={(e) => setRsvpMessage(e.target.value)}
-                rows={3}
-                className="w-full px-4 py-3 rounded-md border border-slate-200 bg-slate-50 text-sm text-slate-700 outline-none focus:border-slate-400 transition resize-none"
-              />
-              <div className="flex gap-4 w-full">
-                <a 
-                  href={`https://wa.me/6281234567890?text=Halo,%20saya%20*${encodeURIComponent(rsvpName.trim() || "Tamu")}*%20ingin%20mengkonfirmasi%20bahwa%20saya%20*HADIR*%20pada%20acara%20pernikahan%20Anggi%20%26%20Dwi.${rsvpMessage.trim() ? `%0A%0ADoa%20%26%20Ucapan:%0A_${encodeURIComponent(rsvpMessage.trim())}_` : ""}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-1 flex flex-col items-center justify-center gap-3 bg-slate-50 border border-slate-200 hover:bg-slate-100 text-slate-700 py-5 rounded-md shadow-sm transition active:scale-95">
-                   <CheckCircle size={24} className="text-slate-400 stroke-[1.5]" />
-                   <span className="text-[10px] font-bold uppercase tracking-widest text-slate-600">Hadir</span>
-                </a>
-
-                <a 
-                  href={`https://wa.me/6281234567890?text=Halo,%20saya%20*${encodeURIComponent(rsvpName.trim() || "Tamu")}*%20ingin%20mengkonfirmasi%20bahwa%20saya%20*TIDAK%20HADIR*%20pada%20acara%20pernikahan%20Anggi%20%26%20Dwi.%20Selamat%20ya!${rsvpMessage.trim() ? `%0A%0ADoa%20%26%20Ucapan:%0A_${encodeURIComponent(rsvpMessage.trim())}_` : ""}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-1 flex flex-col items-center justify-center gap-3 bg-slate-50 border border-slate-200 hover:bg-slate-100 text-slate-700 py-5 rounded-md shadow-sm transition active:scale-95">
-                   <XCircle size={24} className="text-slate-400 stroke-[1.5]" />
-                   <span className="text-[10px] font-bold uppercase tracking-widest text-slate-600 text-center">Tidak Hadir</span>
-                </a>
-              </div>
-           </div>
-
-           <div className="pt-6 border-t border-slate-100 mt-6">
-             <p className="text-xs text-slate-400 italic">Comments are closed</p>
-           </div>
+        {/* Local Sticky Background untuk Section 12 */}
+        <div className="absolute inset-0 mx-auto w-full max-w-md z-0">
+          <div className="sticky top-0 w-full h-screen overflow-hidden">
+            {/* Background Dasar (terlihat setelah layer atas bergeser) */}
+            <div className="absolute inset-0 z-0 bg-slate-900">
+              <Image src={background} alt="background dasar 12" className="h-full w-full object-cover opacity-40 grayscale" />
+            </div>
+            
+            {/* Background Utama (bergeser ke kiri saat Section 12 muncul) */}
+            <motion.div
+              className="absolute inset-0 z-10"
+              animate={{ x: isSec12InView ? "-100%" : "0%" }}
+              transition={{ duration: 1.2, ease: "easeInOut" }}>
+              <Image src={background} alt="background utama 12" className="h-full w-full object-cover" />
+              <div className="absolute inset-0 bg-[#0b2848]/70" />
+            </motion.div>
+          </div>
         </div>
-      </section>
+
+        {/* Section 11 (RSVP & Ucapan) */}
+        {/* Background di-set solid (bg-slate-50) agar menutupi sticky background saat user masih di section ini */}
+        <section
+          id="section-11"
+          className="relative w-full max-w-md bg-slate-50 text-slate-800 flex flex-col items-center pt-24 pb-32 z-20 shrink-0 min-h-screen">
+          
+          <div className="w-[85%] bg-white rounded-lg shadow-xl p-8 flex flex-col space-y-6 relative overflow-hidden border border-slate-100">
+             <h2 className="text-3xl font-bold text-slate-800 leading-tight">
+               RSVP <br/>
+               <span className="font-light text-xl text-slate-600">Doa & Ucapan</span>
+             </h2>
+             <p className="text-xs text-slate-500 leading-relaxed pr-4">
+               Doakan dan berikan ucapan kepada kedua mempelai pada hari pernikahan.
+             </p>
+
+             <div className="flex flex-col gap-4 w-full pt-4">
+                <input 
+                  type="text" 
+                  placeholder="Masukkan Nama Anda..." 
+                  value={rsvpName}
+                  onChange={(e) => setRsvpName(e.target.value)}
+                  className="w-full px-4 py-3 rounded-md border border-slate-200 bg-slate-50 text-sm text-slate-700 outline-none focus:border-slate-400 transition"
+                />
+                <textarea 
+                  placeholder="Berikan doa & ucapan (Opsional)..." 
+                  value={rsvpMessage}
+                  onChange={(e) => setRsvpMessage(e.target.value)}
+                  rows={3}
+                  className="w-full px-4 py-3 rounded-md border border-slate-200 bg-slate-50 text-sm text-slate-700 outline-none focus:border-slate-400 transition resize-none"
+                />
+                <div className="flex gap-4 w-full">
+                  <a 
+                    href={`https://wa.me/6281234567890?text=Halo,%20saya%20*${encodeURIComponent(rsvpName.trim() || "Tamu")}*%20ingin%20mengkonfirmasi%20bahwa%20saya%20*HADIR*%20pada%20acara%20pernikahan%20Anggi%20%26%20Dwi.${rsvpMessage.trim() ? `%0A%0ADoa%20%26%20Ucapan:%0A_${encodeURIComponent(rsvpMessage.trim())}_` : ""}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 flex flex-col items-center justify-center gap-3 bg-slate-50 border border-slate-200 hover:bg-slate-100 text-slate-700 py-5 rounded-md shadow-sm transition active:scale-95">
+                     <CheckCircle size={24} className="text-slate-400 stroke-[1.5]" />
+                     <span className="text-[10px] font-bold uppercase tracking-widest text-slate-600">Hadir</span>
+                  </a>
+
+                  <a 
+                    href={`https://wa.me/6281234567890?text=Halo,%20saya%20*${encodeURIComponent(rsvpName.trim() || "Tamu")}*%20ingin%20mengkonfirmasi%20bahwa%20saya%20*TIDAK%20HADIR*%20pada%20acara%20pernikahan%20Anggi%20%26%20Dwi.%20Selamat%20ya!${rsvpMessage.trim() ? `%0A%0ADoa%20%26%20Ucapan:%0A_${encodeURIComponent(rsvpMessage.trim())}_` : ""}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 flex flex-col items-center justify-center gap-3 bg-slate-50 border border-slate-200 hover:bg-slate-100 text-slate-700 py-5 rounded-md shadow-sm transition active:scale-95">
+                     <XCircle size={24} className="text-slate-400 stroke-[1.5]" />
+                     <span className="text-[10px] font-bold uppercase tracking-widest text-slate-600 text-center">Tidak Hadir</span>
+                  </a>
+                </div>
+             </div>
+
+             <div className="pt-6 border-t border-slate-100 mt-6">
+               <p className="text-xs text-slate-400 italic">Comments are closed</p>
+             </div>
+          </div>
+        </section>
+
+        {/* Section 12 (Quote) */}
+        {/* Background transparan agar sticky background terlihat */}
+        <section
+          id="section-12"
+          className="relative w-full max-w-md min-h-screen flex-shrink-0 z-10 flex flex-col items-center justify-center text-white px-10 text-center pb-20">
+          
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            onViewportEnter={() => setIsSec12InView(true)}
+            onViewportLeave={(entry: any) => {
+               if (entry?.boundingClientRect.top > 0) setIsSec12InView(false);
+            }}
+            viewport={{ margin: "-40% 0px -40% 0px" }}
+            transition={{ duration: 1, delay: 0.3 }}
+            className="z-20">
+            <p className="text-sm font-medium leading-relaxed drop-shadow-lg mb-8">
+              "Semoga Allah memberkahimu dan memberkahi apa yang menjadi tanggung jawabmu, serta menyatukan kalian berdua dalam kebaikan."
+            </p>
+            <p className="text-xs font-bold drop-shadow-lg opacity-90">
+              (HR. Ahmad, at-Tirmidzi, an-Nasa'i, Abu Dawud, dan Ibnu Majah)
+            </p>
+          </motion.div>
+        </section>
+
+      </div>
 
     </main>
   );
