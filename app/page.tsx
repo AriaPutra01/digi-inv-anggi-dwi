@@ -3,9 +3,9 @@
 import { useSearchParams } from "next/navigation";
 import background from "@/app/images/hold-gazing.webp";
 import Image from "next/image";
-import { MapPin } from "lucide-react";
+import { MapPin, ChevronDown, ChevronUp, Copy } from "lucide-react";
 import { useState, useEffect } from "react";
-import { motion } from "motion/react";
+import { motion, AnimatePresence } from "motion/react";
 
 export default function Home() {
   const searchParams = useSearchParams();
@@ -13,6 +13,7 @@ export default function Home() {
 
   const [isOpen, setIsOpen] = useState(false);
   const [isSec3InView, setIsSec3InView] = useState(false);
+  const [isGiftOpen, setIsGiftOpen] = useState(false);
 
   // Pastikan selalu mulai dari atas saat komponen dimuat (refresh)
   useEffect(() => {
@@ -510,6 +511,95 @@ export default function Home() {
               <Image src={background} alt="Gallery 3" className="w-full h-full object-cover" />
             </motion.div>
           </div>
+        </div>
+      </section>
+
+      {/* Section 10 (Wedding Gift) */}
+      <section
+        id="section-10"
+        className="relative w-full max-w-md bg-[#0b2848] text-white flex flex-col items-center pt-24 pb-24 z-20 shrink-0 min-h-screen">
+        
+        {/* Kontainer Kartu Hadiah */}
+        <div className="w-[85%] bg-white text-slate-800 rounded-lg shadow-xl overflow-hidden mt-8">
+           
+           {/* Header / Foto */}
+           <div className="relative w-full aspect-[4/3]">
+              <Image src={background} alt="Wedding Gift" className="w-full h-full object-cover" />
+              {/* Overlay gelap agar teks terbaca */}
+              <div className="absolute inset-0 bg-black/20" />
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-white text-4xl drop-shadow-lg font-light text-center w-full" style={{ fontFamily: "cursive" }}>
+                 Wedding Gift
+              </div>
+           </div>
+
+           {/* Deskripsi */}
+           <div className="p-6 flex flex-col items-center text-center space-y-6">
+              <p className="text-xs leading-relaxed opacity-80 text-slate-600">
+                 Doa restu keluarga sahabat, serta rekan-rekan semua di pernikahan kami sudah sangat cukup sebagai hadiah terindah. Namun jika Bapak/Ibu/Saudara/i ingin memberikan tanda kasih untuk kami, dapat melalui :
+              </p>
+              
+              <button 
+                 onClick={() => setIsGiftOpen(!isGiftOpen)}
+                 className="flex items-center gap-2 bg-[#0b2848] text-white px-6 py-3 rounded-md text-sm font-medium shadow-md transition active:scale-95 hover:bg-[#0b2848]/90">
+                 Lihat Rekening
+                 {isGiftOpen ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+              </button>
+           </div>
+           
+           {/* Area Dropdown Rekening & Alamat */}
+           <AnimatePresence>
+             {isGiftOpen && (
+               <motion.div
+                 initial={{ height: 0, opacity: 0 }}
+                 animate={{ height: "auto", opacity: 1 }}
+                 exit={{ height: 0, opacity: 0 }}
+                 transition={{ duration: 0.3 }}
+                 className="px-6 pb-6 space-y-6 flex flex-col items-center overflow-hidden">
+                 
+                 <div className="w-full h-px bg-slate-200 mb-2" />
+
+                 {/* Kartu Bank Mandiri */}
+                 <div className="w-full bg-slate-100 rounded-xl p-4 shadow-sm border border-slate-200 relative overflow-hidden">
+                    <div className="text-left">
+                       <p className="font-bold text-slate-700 mb-4 text-sm tracking-widest">mandiri</p>
+                       <p className="font-mono text-lg font-bold text-slate-800 tracking-widest mb-4">0000000000</p>
+                       <p className="text-[10px] text-slate-500 mb-1 uppercase tracking-wider">Atas Nama</p>
+                       <p className="font-bold text-xs text-slate-700 uppercase">NAMA PEMILIK REKENING</p>
+                    </div>
+                    <button className="absolute bottom-4 right-4 bg-[#0b2848] text-white p-2 rounded-md shadow hover:bg-[#0b2848]/80 transition active:scale-95">
+                       <Copy size={16} />
+                    </button>
+                 </div>
+
+                 {/* Kartu Bank BJB */}
+                 <div className="w-full bg-slate-100 rounded-xl p-4 shadow-sm border border-slate-200 relative overflow-hidden">
+                    <div className="text-left">
+                       <p className="font-bold text-[#00A1E0] mb-4 text-sm tracking-widest">bank bjb</p>
+                       <p className="font-mono text-lg font-bold text-slate-800 tracking-widest mb-4">0000000000</p>
+                       <p className="text-[10px] text-slate-500 mb-1 uppercase tracking-wider">Atas Nama</p>
+                       <p className="font-bold text-xs text-slate-700 uppercase">NAMA PEMILIK REKENING</p>
+                    </div>
+                    <button className="absolute bottom-4 right-4 bg-[#0b2848] text-white p-2 rounded-md shadow hover:bg-[#0b2848]/80 transition active:scale-95">
+                       <Copy size={16} />
+                    </button>
+                 </div>
+
+                 <h3 className="font-serif text-lg tracking-widest mt-6">Kirim Hadiah Fisik</h3>
+                 
+                 {/* Alamat Fisik */}
+                 <div className="w-full bg-slate-100 rounded-xl p-4 shadow-sm border border-slate-200 relative">
+                    <p className="text-xs text-slate-600 leading-relaxed text-left pr-10">
+                       Jl. Jend. Sudirman No.1RT 1/RW.4, Karet Semanggi, Setiabudi, Jakarta Selatan 12930
+                    </p>
+                    <button className="absolute top-1/2 -translate-y-1/2 right-4 bg-[#0b2848] text-white p-2 rounded-md shadow hover:bg-[#0b2848]/80 transition active:scale-95">
+                       <Copy size={16} />
+                    </button>
+                 </div>
+
+               </motion.div>
+             )}
+           </AnimatePresence>
+
         </div>
       </section>
 
