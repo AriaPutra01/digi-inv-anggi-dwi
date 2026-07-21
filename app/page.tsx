@@ -1,7 +1,23 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import background from "@/app/images/hold-gazing.webp";
+import bgCover from "@/app/images/hold-attached.webp";
+import bgSection2Base from "@/app/images/sit-down.webp";
+import bgSection2Main from "@/app/images/hold-gazing.webp";
+import bgBride from "@/app/images/bride.webp";
+import bgGroom from "@/app/images/groom.webp";
+import bgGlobalSticky from "@/app/images/hold-style.webp";
+import bgAkad from "@/app/images/hold-normal.webp";
+import bgResepsi from "@/app/images/hold-distance.webp";
+import bgStory1 from "@/app/images/sit-down.webp";
+import bgStory2 from "@/app/images/hold-gazing.webp";
+import bgStory3 from "@/app/images/hold-attached.webp";
+import bgGallery1 from "@/app/images/hold-style.webp";
+import bgGallery2 from "@/app/images/hold-distance.webp";
+import bgGallery3 from "@/app/images/hold-normal.webp";
+import bgGift from "@/app/images/hold-attached.webp";
+import bgQuoteBase from "@/app/images/hold-style.webp";
+import bgQuoteMain from "@/app/images/hold-gazing.webp";
 import Image from "next/image";
 import { MapPin, ChevronDown, ChevronUp, Copy, CheckCircle, XCircle, MessageCircle, Camera } from "lucide-react";
 import { useState, useEffect } from "react";
@@ -33,14 +49,14 @@ export default function Home() {
 
   return (
     <main
-      className={`bg-black flex flex-col items-center w-full transition-all ${
+      className={`bg-zinc-900 flex flex-col items-center w-full transition-all ${
         isOpen ? "min-h-screen" : "h-screen overflow-hidden"
       }`}>
       {/* Global Fixed Background untuk Section 5 */}
       <div className="fixed top-0 inset-x-0 mx-auto w-full max-w-md h-screen z-0">
         {/* Diberi efek grayscale sementara agar terlihat berbeda dari Section 2. Nanti bisa diganti dengan foto lain */}
         <Image
-          src={background}
+          src={bgGlobalSticky}
           alt="global fixed background"
           className="h-full w-full object-cover grayscale opacity-90"
         />
@@ -48,9 +64,9 @@ export default function Home() {
       </div>
 
       {/* Section 1: Cover / Sampul Depan */}
-      <section className="relative w-full max-w-md min-h-screen overflow-hidden text-white shrink-0 z-20 bg-black">
+      <section className="relative w-full max-w-md min-h-screen overflow-hidden text-white shrink-0 z-20 bg-zinc-900">
         <div className="absolute inset-0">
-          <Image src={background} alt="anggi dan dwi" className="h-full w-full object-cover opacity-40" priority />
+          <Image src={bgCover} alt="anggi dan dwi" className="h-full w-full object-cover opacity-40" priority />
         </div>
 
         <div className="relative z-10 flex min-h-screen flex-col px-6 py-8">
@@ -67,7 +83,7 @@ export default function Home() {
 
           <div className="text-center space-y-6">
             <h2 className="text-5xl italic font-light" style={{ fontFamily: "cursive" }}>
-              Anggi & Dwi
+              Dwi & Anggi
             </h2>
             <div className="relative w-fit mx-auto">
               <p className="absolute -top-3 -left-4 text-sm" style={{ fontFamily: "cursive" }}>
@@ -97,8 +113,8 @@ export default function Home() {
           id="section-2"
           className="sticky top-0 w-full max-w-md min-h-screen overflow-hidden text-white shrink-0 z-10 shadow-2xl">
           {/* Background dasar Section 2 yang terlihat saat foto kedua bergeser ke kiri */}
-          <div className="absolute inset-0 z-0 bg-black">
-            <Image src={background} alt="background dasar" className="h-full w-full object-cover opacity-60" />
+          <div className="absolute inset-0 z-0 bg-zinc-900">
+            <Image src={bgSection2Base} alt="background dasar" className="h-full w-full object-cover opacity-60" />
           </div>
 
           {/* Foto pertama (Full) yang bergeser ke kiri saat Section 2 muncul */}
@@ -108,7 +124,7 @@ export default function Home() {
             viewport={{ once: true, amount: 0.3 }}
             transition={{ delay: 0.5, duration: 1.5, ease: "easeInOut" }}
             className="absolute inset-0 z-20">
-            <Image src={background} alt="foto pertama" className="h-full w-full object-cover" />
+            <Image src={bgSection2Main} alt="foto pertama" className="h-full w-full object-cover" />
           </motion.div>
 
           {/* Foto kedua (Background) & Gradient Putih di Bawah - Bergeser ketika Section 3 discroll! */}
@@ -116,8 +132,8 @@ export default function Home() {
             animate={{ x: isSec3InView ? "-100%" : "0%" }}
             transition={{ duration: 1.2, ease: "easeInOut" }}
             className="absolute inset-0 z-10 bg-zinc-900">
-            <Image src={background} alt="foto kedua" className="h-full w-full object-cover" />
-            <div className="absolute bottom-0 left-0 right-0 h-1/2 bg-linear-to-t from-black via-black/50 to-transparent pointer-events-none" />
+            <Image src={bgSection2Main} alt="foto kedua" className="h-full w-full object-cover" />
+            <div className="absolute bottom-0 left-0 right-0 h-1/2 bg-linear-to-t from-zinc-900 via-zinc-900/50 to-transparent pointer-events-none" />
           </motion.div>
 
           {/* Konten Text */}
@@ -130,7 +146,7 @@ export default function Home() {
             className="relative z-30 flex min-h-screen flex-col items-center justify-center p-8 text-center">
             <div className="flex flex-col items-center justify-center">
               <h2 className="text-6xl font-light drop-shadow-md" style={{ fontFamily: "cursive" }}>
-                Anggi & Dwi
+                Dwi & Anggi
               </h2>
               <div className="h-px w-48 bg-white/90 my-4 shadow-sm" />
               <p className="tracking-[0.25em] text-sm font-medium drop-shadow-md">27 • 09 • 26</p>
@@ -141,10 +157,10 @@ export default function Home() {
         {/* Section 3 (Profil Mempelai Wanita) */}
         <section
           id="section-3"
-          className="relative w-full max-w-md min-h-screen overflow-hidden text-slate-900 shrink-0 z-20 bg-black">
+          className="relative w-full max-w-md min-h-screen overflow-hidden text-slate-900 shrink-0 z-20 bg-zinc-900">
           {/* Full Background dengan Overlay Putih Transparan */}
           <div className="absolute inset-0 z-0">
-            <Image src={background} alt="mempelai wanita full" className="h-full w-full object-cover" />
+            <Image src={bgBride} alt="mempelai wanita full" className="h-full w-full object-cover" />
             <div className="absolute inset-0 bg-white/30" />
           </div>
 
@@ -167,7 +183,7 @@ export default function Home() {
               transition={{ duration: 1 }}
               className="text-6xl font-light mb-8 drop-shadow-sm"
               style={{ fontFamily: "cursive" }}>
-              Aleeya Noor Amalia
+              Dwi Indriyani
             </motion.h2>
 
             <motion.div
@@ -177,11 +193,11 @@ export default function Home() {
               transition={{ duration: 1, delay: 0.2 }}
               className="space-y-4">
               <div>
-                <p className="font-bold text-sm mb-1 text-slate-900 drop-shadow-sm">Putri Kedua dari</p>
+                <p className="font-bold text-sm mb-1 text-slate-900 drop-shadow-sm">Putri Ketiga dari</p>
                 <p className="text-sm font-medium opacity-80 leading-relaxed text-slate-800 drop-shadow-sm">
-                  Bapak Mempelai Wanita
+                  Bapak Ahmad Nasir (Alm)
                   <br />
-                  &amp; Ibu Mempelai Wanita
+                  &amp; Ibu Jubaedah
                 </p>
               </div>
             </motion.div>
@@ -198,7 +214,7 @@ export default function Home() {
           <div className="sticky top-0 w-full h-screen overflow-hidden">
             {/* Diberi efek grayscale sementara agar terlihat berbeda dari Section 2. */}
             <Image
-              src={background}
+              src={bgGlobalSticky}
               alt="background section 5"
               className="h-full w-full object-cover grayscale opacity-90"
             />
@@ -210,10 +226,10 @@ export default function Home() {
         {/* Background hitam solid diperlukan agar menutupi background sticky di belakangnya selama proses scroll */}
         <section
           id="section-4"
-          className="relative w-full max-w-md min-h-screen overflow-hidden text-slate-900 shrink-0 z-20 bg-black">
+          className="relative w-full max-w-md min-h-screen overflow-hidden text-slate-900 shrink-0 z-20 bg-zinc-900">
           {/* Full Background dengan Overlay Putih Transparan */}
           <div className="absolute inset-0 z-0">
-            <Image src={background} alt="mempelai pria full" className="h-full w-full object-cover" />
+            <Image src={bgGroom} alt="mempelai pria full" className="h-full w-full object-cover" />
             <div className="absolute inset-0 bg-white/30" />
           </div>
 
@@ -225,7 +241,7 @@ export default function Home() {
               transition={{ duration: 1 }}
               className="text-6xl font-light mb-8 drop-shadow-sm"
               style={{ fontFamily: "cursive" }}>
-              Dwi [Nama]
+              Anggi Ibrahim
             </motion.h2>
 
             <motion.div
@@ -235,11 +251,11 @@ export default function Home() {
               transition={{ duration: 1, delay: 0.2 }}
               className="space-y-4">
               <div>
-                <p className="font-bold text-sm mb-1 text-slate-900 drop-shadow-sm">Putra dari</p>
+                <p className="font-bold text-sm mb-1 text-slate-900 drop-shadow-sm">Putra Kedua dari</p>
                 <p className="text-sm font-medium opacity-80 leading-relaxed text-slate-800 drop-shadow-sm">
-                  Bapak Mempelai Pria
+                  Bapak Adi (Alm)
                   <br />
-                  &amp; Ibu Mempelai Pria
+                  &amp; Ibu Sanem
                 </p>
               </div>
             </motion.div>
@@ -295,7 +311,7 @@ export default function Home() {
         className="relative w-full max-w-md min-h-screen overflow-hidden text-slate-900 shrink-0 z-20 bg-slate-50">
         {/* Background Image dengan Overlay Gradient memudar ke putih di bagian bawah */}
         <div className="absolute inset-0 z-0 h-[70vh]">
-          <Image src={background} alt="akad nikah" className="h-full w-full object-cover" />
+          <Image src={bgAkad} alt="akad nikah" className="h-full w-full object-cover" />
           <div className="absolute inset-0 bg-linear-to-t from-slate-50 via-slate-50/50 to-transparent" />
         </div>
 
@@ -318,14 +334,14 @@ export default function Home() {
             transition={{ duration: 1, delay: 0.2 }}
             className="space-y-6 flex flex-col items-start">
             <div className="space-y-1">
-              <p className="font-bold text-sm tracking-wide text-slate-800">MINGGU, 31 DESEMBER 2025</p>
-              <p className="text-sm text-slate-700">Pukul : 10.00 WIB - Selesai</p>
+              <p className="font-bold text-sm tracking-wide text-slate-800">MINGGU, 27 SEPTEMBER 2026</p>
+              <p className="text-sm text-slate-700">Pukul : 09.00 WIB - Selesai</p>
             </div>
 
             <div className="space-y-1">
-              <p className="font-bold text-sm tracking-wide text-slate-800">KEDIAMAN MEMPELAI WANITA</p>
+              <p className="font-bold text-sm tracking-wide text-slate-800">LOKASI AKAD NIKAH</p>
               <p className="text-xs opacity-80 leading-relaxed text-slate-700 max-w-[280px]">
-                Jl. Jend. Sudirman No.1RT 1/RW.4, Karet Semanggi, Setiabudi, Jakarta Selatan 12930
+                Kp Cikedokan RT/001 RW/006 Ds Cikedokan Kec Cikarang Barat Kabupaten Bekasi
               </p>
             </div>
 
@@ -342,7 +358,7 @@ export default function Home() {
         className="relative w-full max-w-md min-h-screen overflow-hidden text-slate-900 shrink-0 z-20 bg-slate-50">
         {/* Background Image dengan Overlay Gradient memudar ke putih di bagian bawah */}
         <div className="absolute inset-0 z-0 h-[70vh]">
-          <Image src={background} alt="resepsi nikah" className="h-full w-full object-cover" />
+          <Image src={bgResepsi} alt="resepsi nikah" className="h-full w-full object-cover" />
           <div className="absolute inset-0 bg-linear-to-t from-slate-50 via-slate-50/50 to-transparent" />
         </div>
 
@@ -365,14 +381,14 @@ export default function Home() {
             transition={{ duration: 1, delay: 0.2 }}
             className="space-y-6 flex flex-col items-end">
             <div className="space-y-1">
-              <p className="font-bold text-sm tracking-wide text-slate-800">MINGGU, 31 DESEMBER 2025</p>
-              <p className="text-sm text-slate-700">Pukul : 10.00 WIB - Selesai</p>
+              <p className="font-bold text-sm tracking-wide text-slate-800">MINGGU, 27 SEPTEMBER 2026</p>
+              <p className="text-sm text-slate-700">Pukul : 11.00 WIB - Selesai</p>
             </div>
 
             <div className="space-y-1">
-              <p className="font-bold text-sm tracking-wide text-slate-800">KEDIAMAN MEMPELAI WANITA</p>
+              <p className="font-bold text-sm tracking-wide text-slate-800">LOKASI RESEPSI</p>
               <p className="text-xs opacity-80 leading-relaxed text-slate-700 max-w-[280px]">
-                Jl. Jend. Sudirman No.1RT 1/RW.4, Karet Semanggi, Setiabudi, Jakarta Selatan 12930
+                Kp Cikedokan RT/001 RW/006 Ds Cikedokan Kec Cikarang Barat Kabupaten Bekasi
               </p>
             </div>
 
@@ -408,7 +424,7 @@ export default function Home() {
           </h3>
 
           <div className="w-full aspect-[3/4] relative overflow-hidden shadow-lg rounded-sm">
-            <Image src={background} alt="Awal Pertemuan" className="w-full h-full object-cover" />
+            <Image src={bgStory1} alt="Awal Pertemuan" className="w-full h-full object-cover" />
           </div>
 
           <p className="text-center text-sm leading-relaxed text-slate-600 mt-8 px-2">
@@ -431,7 +447,7 @@ export default function Home() {
           </h3>
 
           <div className="w-full aspect-[3/4] relative overflow-hidden shadow-lg rounded-sm">
-            <Image src={background} alt="Lamaran" className="w-full h-full object-cover" />
+            <Image src={bgStory2} alt="Lamaran" className="w-full h-full object-cover" />
           </div>
 
           <p className="text-center text-sm leading-relaxed text-slate-600 mt-8 px-2">
@@ -454,7 +470,7 @@ export default function Home() {
           </h3>
 
           <div className="w-full aspect-[3/4] relative overflow-hidden shadow-lg rounded-sm">
-            <Image src={background} alt="Pernikahan" className="w-full h-full object-cover" />
+            <Image src={bgStory3} alt="Pernikahan" className="w-full h-full object-cover" />
           </div>
 
           <p className="text-center text-sm leading-relaxed text-slate-600 mt-8 px-2">
@@ -495,7 +511,7 @@ export default function Home() {
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.8 }}
             className="w-full aspect-[4/5] overflow-hidden shadow-md">
-            <Image src={background} alt="Gallery 1" className="w-full h-full object-cover" />
+            <Image src={bgGallery1} alt="Gallery 1" className="w-full h-full object-cover" />
           </motion.div>
 
           {/* Two Images Side by Side (2 Foto Kecil Bawah) */}
@@ -506,7 +522,7 @@ export default function Home() {
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.8, delay: 0.2 }}
               className="w-1/2 aspect-[3/4] overflow-hidden shadow-md">
-              <Image src={background} alt="Gallery 2" className="w-full h-full object-cover" />
+              <Image src={bgGallery2} alt="Gallery 2" className="w-full h-full object-cover" />
             </motion.div>
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -514,7 +530,7 @@ export default function Home() {
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.8, delay: 0.4 }}
               className="w-1/2 aspect-[3/4] overflow-hidden shadow-md">
-              <Image src={background} alt="Gallery 3" className="w-full h-full object-cover" />
+              <Image src={bgGallery3} alt="Gallery 3" className="w-full h-full object-cover" />
             </motion.div>
           </div>
         </div>
@@ -523,14 +539,14 @@ export default function Home() {
       {/* Section 10 (Wedding Gift) */}
       <section
         id="section-10"
-        className="relative w-full max-w-md bg-[#0b2848] text-white flex flex-col items-center pt-24 pb-24 z-20 shrink-0 min-h-screen">
+        className="relative w-full max-w-md bg-zinc-800 text-white flex flex-col items-center pt-24 pb-24 z-20 shrink-0 min-h-screen">
         {/* Kontainer Kartu Hadiah */}
         <div className="w-[85%] bg-white text-slate-800 rounded-lg shadow-xl overflow-hidden mt-8">
           {/* Header / Foto */}
           <div className="relative w-full aspect-[4/3]">
-            <Image src={background} alt="Wedding Gift" className="w-full h-full object-cover" />
+            <Image src={bgGift} alt="Wedding Gift" className="w-full h-full object-cover" />
             {/* Overlay gelap agar teks terbaca */}
-            <div className="absolute inset-0 bg-black/20" />
+            <div className="absolute inset-0 bg-zinc-900/20" />
             <div
               className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-white text-4xl drop-shadow-lg font-light text-center w-full"
               style={{ fontFamily: "cursive" }}>
@@ -547,7 +563,7 @@ export default function Home() {
 
             <button
               onClick={() => setIsGiftOpen(!isGiftOpen)}
-              className="flex items-center gap-2 bg-[#0b2848] text-white px-6 py-3 rounded-md text-sm font-medium shadow-md transition active:scale-95 hover:bg-[#0b2848]/90">
+              className="flex items-center gap-2 bg-zinc-800 text-white px-6 py-3 rounded-md text-sm font-medium shadow-md transition active:scale-95 hover:bg-zinc-800/90">
               Lihat Rekening
               {isGiftOpen ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
             </button>
@@ -572,7 +588,7 @@ export default function Home() {
                     <p className="text-[10px] text-slate-500 mb-1 uppercase tracking-wider">Atas Nama</p>
                     <p className="font-bold text-xs text-slate-700 uppercase">NAMA PEMILIK REKENING</p>
                   </div>
-                  <button className="absolute bottom-4 right-4 bg-[#0b2848] text-white p-2 rounded-md shadow hover:bg-[#0b2848]/80 transition active:scale-95">
+                  <button className="absolute bottom-4 right-4 bg-zinc-800 text-white p-2 rounded-md shadow hover:bg-zinc-800/80 transition active:scale-95">
                     <Copy size={16} />
                   </button>
                 </div>
@@ -585,7 +601,7 @@ export default function Home() {
                     <p className="text-[10px] text-slate-500 mb-1 uppercase tracking-wider">Atas Nama</p>
                     <p className="font-bold text-xs text-slate-700 uppercase">NAMA PEMILIK REKENING</p>
                   </div>
-                  <button className="absolute bottom-4 right-4 bg-[#0b2848] text-white p-2 rounded-md shadow hover:bg-[#0b2848]/80 transition active:scale-95">
+                  <button className="absolute bottom-4 right-4 bg-zinc-800 text-white p-2 rounded-md shadow hover:bg-zinc-800/80 transition active:scale-95">
                     <Copy size={16} />
                   </button>
                 </div>
@@ -595,9 +611,9 @@ export default function Home() {
                 {/* Alamat Fisik */}
                 <div className="w-full bg-slate-100 rounded-xl p-4 shadow-sm border border-slate-200 relative">
                   <p className="text-xs text-slate-600 leading-relaxed text-left pr-10">
-                    Jl. Jend. Sudirman No.1RT 1/RW.4, Karet Semanggi, Setiabudi, Jakarta Selatan 12930
+                    Kp Cikedokan RT/001 RW/006 Ds Cikedokan Kec Cikarang Barat Kabupaten Bekasi
                   </p>
-                  <button className="absolute top-1/2 -translate-y-1/2 right-4 bg-[#0b2848] text-white p-2 rounded-md shadow hover:bg-[#0b2848]/80 transition active:scale-95">
+                  <button className="absolute top-1/2 -translate-y-1/2 right-4 bg-zinc-800 text-white p-2 rounded-md shadow hover:bg-zinc-800/80 transition active:scale-95">
                     <Copy size={16} />
                   </button>
                 </div>
@@ -614,9 +630,9 @@ export default function Home() {
         <div className="absolute inset-0 mx-auto w-full max-w-md z-0">
           <div className="sticky top-0 w-full h-screen overflow-hidden">
             {/* Background Dasar (terlihat setelah layer atas bergeser) */}
-            <div className="absolute inset-0 z-0 bg-slate-900">
+            <div className="absolute inset-0 z-0 bg-zinc-800">
               <Image
-                src={background}
+                src={bgQuoteBase}
                 alt="background dasar 12"
                 className="h-full w-full object-cover opacity-40 grayscale"
               />
@@ -627,8 +643,8 @@ export default function Home() {
               className="absolute inset-0 z-10"
               animate={{ x: isSec12InView ? "-100%" : "0%" }}
               transition={{ duration: 1.2, ease: "easeInOut" }}>
-              <Image src={background} alt="background utama 12" className="h-full w-full object-cover" />
-              <div className="absolute inset-0 bg-[#0b2848]/70" />
+              <Image src={bgQuoteMain} alt="background utama 12" className="h-full w-full object-cover grayscale" />
+              <div className="absolute inset-0 bg-zinc-900/60" />
             </motion.div>
           </div>
         </div>
@@ -664,7 +680,7 @@ export default function Home() {
               />
               <div className="flex gap-4 w-full">
                 <a
-                  href={`https://wa.me/6281234567890?text=Halo,%20saya%20*${encodeURIComponent(rsvpName.trim() || "Tamu")}*%20ingin%20mengkonfirmasi%20bahwa%20saya%20*HADIR*%20pada%20acara%20pernikahan%20Anggi%20%26%20Dwi.${rsvpMessage.trim() ? `%0A%0ADoa%20%26%20Ucapan:%0A_${encodeURIComponent(rsvpMessage.trim())}_` : ""}`}
+                  href={`https://wa.me/6281234567890?text=Halo,%20saya%20*${encodeURIComponent(rsvpName.trim() || "Tamu")}*%20ingin%20mengkonfirmasi%20bahwa%20saya%20*HADIR*%20pada%20acara%20pernikahan%20Dwi%20%26%20Anggi.${rsvpMessage.trim() ? `%0A%0ADoa%20%26%20Ucapan:%0A_${encodeURIComponent(rsvpMessage.trim())}_` : ""}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex-1 flex flex-col items-center justify-center gap-3 bg-slate-50 border border-slate-200 hover:bg-slate-100 text-slate-700 py-5 rounded-md shadow-sm transition active:scale-95">
@@ -673,7 +689,7 @@ export default function Home() {
                 </a>
 
                 <a
-                  href={`https://wa.me/6281234567890?text=Halo,%20saya%20*${encodeURIComponent(rsvpName.trim() || "Tamu")}*%20ingin%20mengkonfirmasi%20bahwa%20saya%20*TIDAK%20HADIR*%20pada%20acara%20pernikahan%20Anggi%20%26%20Dwi.%20Selamat%20ya!${rsvpMessage.trim() ? `%0A%0ADoa%20%26%20Ucapan:%0A_${encodeURIComponent(rsvpMessage.trim())}_` : ""}`}
+                  href={`https://wa.me/6281234567890?text=Halo,%20saya%20*${encodeURIComponent(rsvpName.trim() || "Tamu")}*%20ingin%20mengkonfirmasi%20bahwa%20saya%20*TIDAK%20HADIR*%20pada%20acara%20pernikahan%20Dwi%20%26%20Anggi.%20Selamat%20ya!${rsvpMessage.trim() ? `%0A%0ADoa%20%26%20Ucapan:%0A_${encodeURIComponent(rsvpMessage.trim())}_` : ""}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex-1 flex flex-col items-center justify-center gap-3 bg-slate-50 border border-slate-200 hover:bg-slate-100 text-slate-700 py-5 rounded-md shadow-sm transition active:scale-95">
@@ -697,13 +713,18 @@ export default function Home() {
           id="section-12"
           className="relative w-full max-w-md min-h-screen flex-shrink-0 z-10 flex flex-col items-center justify-center text-white px-10 text-center pb-20">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            className="w-full absolute inset-0 pointer-events-none"
             onViewportEnter={() => setIsSec12InView(true)}
             onViewportLeave={(entry: any) => {
               if (entry?.boundingClientRect.top > 0) setIsSec12InView(false);
             }}
-            viewport={{ margin: "-40% 0px -40% 0px" }}
+            viewport={{ amount: 0.1 }}
+          />
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
             transition={{ duration: 1, delay: 0.3 }}
             className="z-20">
             <p className="text-sm font-medium leading-relaxed drop-shadow-lg mb-8">
@@ -727,8 +748,8 @@ export default function Home() {
             viewport={{ once: true, margin: "-20% 0px" }}
             transition={{ duration: 1 }}
             className="z-20 flex flex-col items-center space-y-6">
-            <h2 className="text-6xl font-light mb-2 drop-shadow-lg" style={{ fontFamily: "cursive" }}>
-              Anggi &amp; Dwi
+            <h2 className="text-6xl font-light mb-2 drop-shadow-sm" style={{ fontFamily: "cursive" }}>
+              Dwi &amp; Anggi
             </h2>
 
             <p className="text-xs font-medium leading-relaxed drop-shadow-md px-4">
@@ -749,24 +770,21 @@ export default function Home() {
       {/* Di luar wrapper dengan background solid, sehingga sticky background akan ikut scroll naik */}
       <section
         id="section-14"
-        className="relative w-full max-w-md bg-[#0b2848] text-white flex flex-col items-center justify-center py-16 z-20 shrink-0 border-t border-white/10">
-        <p className="text-xs text-slate-300 mb-8 opacity-80">Made With Love by : alqisa.com</p>
-
-        <div className="flex flex-col items-center mb-8">
-          <div className="text-5xl font-bold font-sans tracking-tighter flex items-center justify-center">
-            a<span className="text-3xl mt-1">i</span>
-          </div>
-          <div className="text-[9px] tracking-widest mt-2 text-slate-300 uppercase">Alqisa Invitation</div>
-        </div>
+        className="relative w-full max-w-md bg-zinc-800 text-white flex flex-col items-center justify-center py-16 z-20 shrink-0 border-t border-white/10">
+        <p className="text-xs text-slate-300 mb-8 opacity-80">Made With Love by : Aria Saputra</p>
 
         <div className="flex gap-4 mb-8">
           <a
-            href="#"
+            href="https://wa.me/6283185741176"
+            target="_blank"
+            rel="noreferrer"
             className="p-2 border border-slate-400 rounded-full text-slate-300 hover:text-white hover:bg-white/10 transition">
             <MessageCircle size={18} />
           </a>
           <a
-            href="#"
+            href="https://instagram.com/0ne2Manyy"
+            target="_blank"
+            rel="noreferrer"
             className="p-2 border border-slate-400 rounded-full text-slate-300 hover:text-white hover:bg-white/10 transition">
             <Camera size={18} />
           </a>
