@@ -3,7 +3,7 @@
 import { useSearchParams } from "next/navigation";
 import background from "@/app/images/hold-gazing.webp";
 import Image from "next/image";
-import { MapPin, ChevronDown, ChevronUp, Copy } from "lucide-react";
+import { MapPin, ChevronDown, ChevronUp, Copy, CheckCircle, XCircle } from "lucide-react";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
 
@@ -14,6 +14,8 @@ export default function Home() {
   const [isOpen, setIsOpen] = useState(false);
   const [isSec3InView, setIsSec3InView] = useState(false);
   const [isGiftOpen, setIsGiftOpen] = useState(false);
+  const [rsvpName, setRsvpName] = useState("");
+  const [rsvpMessage, setRsvpMessage] = useState("");
 
   // Pastikan selalu mulai dari atas saat komponen dimuat (refresh)
   useEffect(() => {
@@ -600,6 +602,62 @@ export default function Home() {
              )}
            </AnimatePresence>
 
+        </div>
+      </section>
+
+      {/* Section 11 (RSVP & Ucapan) */}
+      <section
+        id="section-11"
+        className="relative w-full max-w-md bg-slate-50 text-slate-800 flex flex-col items-center pt-24 pb-32 z-20 shrink-0 min-h-screen">
+        
+        <div className="w-[85%] bg-white rounded-lg shadow-xl p-8 flex flex-col space-y-6 relative overflow-hidden border border-slate-100">
+           <h2 className="text-3xl font-bold text-slate-800 leading-tight">
+             RSVP <br/>
+             <span className="font-light text-xl text-slate-600">Doa & Ucapan</span>
+           </h2>
+           <p className="text-xs text-slate-500 leading-relaxed pr-4">
+             Doakan dan berikan ucapan kepada kedua mempelai pada hari pernikahan.
+           </p>
+
+           <div className="flex flex-col gap-4 w-full pt-4">
+              <input 
+                type="text" 
+                placeholder="Masukkan Nama Anda..." 
+                value={rsvpName}
+                onChange={(e) => setRsvpName(e.target.value)}
+                className="w-full px-4 py-3 rounded-md border border-slate-200 bg-slate-50 text-sm text-slate-700 outline-none focus:border-slate-400 transition"
+              />
+              <textarea 
+                placeholder="Berikan doa & ucapan (Opsional)..." 
+                value={rsvpMessage}
+                onChange={(e) => setRsvpMessage(e.target.value)}
+                rows={3}
+                className="w-full px-4 py-3 rounded-md border border-slate-200 bg-slate-50 text-sm text-slate-700 outline-none focus:border-slate-400 transition resize-none"
+              />
+              <div className="flex gap-4 w-full">
+                <a 
+                  href={`https://wa.me/6281234567890?text=Halo,%20saya%20*${encodeURIComponent(rsvpName.trim() || "Tamu")}*%20ingin%20mengkonfirmasi%20bahwa%20saya%20*HADIR*%20pada%20acara%20pernikahan%20Anggi%20%26%20Dwi.${rsvpMessage.trim() ? `%0A%0ADoa%20%26%20Ucapan:%0A_${encodeURIComponent(rsvpMessage.trim())}_` : ""}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 flex flex-col items-center justify-center gap-3 bg-slate-50 border border-slate-200 hover:bg-slate-100 text-slate-700 py-5 rounded-md shadow-sm transition active:scale-95">
+                   <CheckCircle size={24} className="text-slate-400 stroke-[1.5]" />
+                   <span className="text-[10px] font-bold uppercase tracking-widest text-slate-600">Hadir</span>
+                </a>
+
+                <a 
+                  href={`https://wa.me/6281234567890?text=Halo,%20saya%20*${encodeURIComponent(rsvpName.trim() || "Tamu")}*%20ingin%20mengkonfirmasi%20bahwa%20saya%20*TIDAK%20HADIR*%20pada%20acara%20pernikahan%20Anggi%20%26%20Dwi.%20Selamat%20ya!${rsvpMessage.trim() ? `%0A%0ADoa%20%26%20Ucapan:%0A_${encodeURIComponent(rsvpMessage.trim())}_` : ""}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 flex flex-col items-center justify-center gap-3 bg-slate-50 border border-slate-200 hover:bg-slate-100 text-slate-700 py-5 rounded-md shadow-sm transition active:scale-95">
+                   <XCircle size={24} className="text-slate-400 stroke-[1.5]" />
+                   <span className="text-[10px] font-bold uppercase tracking-widest text-slate-600 text-center">Tidak Hadir</span>
+                </a>
+              </div>
+           </div>
+
+           <div className="pt-6 border-t border-slate-100 mt-6">
+             <p className="text-xs text-slate-400 italic">Comments are closed</p>
+           </div>
         </div>
       </section>
 
