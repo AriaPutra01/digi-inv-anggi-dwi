@@ -20,10 +20,10 @@ import bgQuoteBase from "@/app/images/hold-style.webp";
 import bgQuoteMain from "@/app/images/hold-gazing.webp";
 import Image from "next/image";
 import { MapPin, ChevronDown, ChevronUp, Copy, CheckCircle, XCircle, MessageCircle, Camera } from "lucide-react";
-import { useState, useEffect } from "react";
+import { useState, useEffect, Suspense } from "react";
 import { motion, AnimatePresence } from "motion/react";
 
-export default function Home() {
+function HomeContent() {
   const searchParams = useSearchParams();
   const to = searchParams.get("to");
 
@@ -793,5 +793,13 @@ export default function Home() {
         <p className="text-[10px] text-slate-400 opacity-60">Alqisa Invitation</p>
       </section>
     </main>
+  );
+}
+
+export default function Home() {
+  return (
+    <Suspense fallback={null}>
+      <HomeContent />
+    </Suspense>
   );
 }
