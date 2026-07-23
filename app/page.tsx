@@ -1,6 +1,22 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
+
+import g1 from "@/app/images/bride.webp";
+import g2 from "@/app/images/embrance.webp";
+import g3 from "@/app/images/groom.webp";
+import g4 from "@/app/images/hold-attached.webp";
+import g5 from "@/app/images/hold-distance.webp";
+import g6 from "@/app/images/hold-gazing-close.webp";
+import g7 from "@/app/images/hold-gazing-far.webp";
+import g8 from "@/app/images/hold-gazing.webp";
+import g9 from "@/app/images/hold-normal.webp";
+import g10 from "@/app/images/hold-pulled.webp";
+import g11 from "@/app/images/hold-style.webp";
+import g12 from "@/app/images/looking-at.webp";
+import g13 from "@/app/images/sit-down.webp";
+const galleryImages = [g1, g2, g3, g4, g5, g6, g7, g8, g9, g10, g11, g12, g13];
+
 import bgCover from "@/app/images/hold-attached.webp";
 import bgSection2Base from "@/app/images/sit-down.webp";
 import bgSection2Main from "@/app/images/hold-gazing.webp";
@@ -9,21 +25,76 @@ import bgGroom from "@/app/images/groom.webp";
 import bgGlobalSticky from "@/app/images/hold-style.webp";
 import bgAkad from "@/app/images/hold-normal.webp";
 import bgResepsi from "@/app/images/hold-distance.webp";
-import bgStory1 from "@/app/images/sit-down.webp";
-import bgStory2 from "@/app/images/hold-gazing.webp";
-import bgStory3 from "@/app/images/hold-attached.webp";
-import bgGallery1 from "@/app/images/hold-style.webp";
-import bgGallery2 from "@/app/images/hold-distance.webp";
+import bgStory1 from "@/app/images/looking-at.webp";
+import bgStory2 from "@/app/images/embrance.webp";
+import bgStory3 from "@/app/images/hold-gazing-close.webp";
+import bgGallery1 from "@/app/images/hold-pulled.webp";
+import bgGallery2 from "@/app/images/hold-gazing-far.webp";
 import bgGallery3 from "@/app/images/hold-normal.webp";
-import bgGift from "@/app/images/hold-attached.webp";
-import bgQuoteBase from "@/app/images/hold-style.webp";
+import bgGift from "@/app/images/sit-down.webp";
+import bgQuoteBase from "@/app/images/hold-attached.webp";
 import bgQuoteMain from "@/app/images/hold-gazing.webp";
 import Image from "next/image";
-import { MapPin, ChevronDown, ChevronUp, Copy, CheckCircle, XCircle, MessageCircle, Camera } from "lucide-react";
-import { useState, useEffect, Suspense } from "react";
+import {
+  MapPin,
+  ChevronDown,
+  ChevronUp,
+  Copy,
+  CheckCircle,
+  XCircle,
+  MessageCircle,
+  Camera,
+  Music,
+  VolumeX
+} from "lucide-react";
+import { useState, useEffect, Suspense, useRef } from "react";
 import { motion, AnimatePresence } from "motion/react";
 
 function HomeContent() {
+  const audioRef = useRef<HTMLAudioElement>(null);
+  const [isPlaying, setIsPlaying] = useState(false);
+
+  // Waktu Hitung Mundur (27 September 2026)
+  const targetDate = new Date("2026-09-27T09:00:00").getTime();
+  const [timeLeft, setTimeLeft] = useState({
+    days: 0,
+    hours: 0,
+    minutes: 0,
+    seconds: 0,
+  });
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+
+      if (distance < 0) {
+        clearInterval(interval);
+        return;
+      }
+
+      setTimeLeft({
+        days: Math.floor(distance / (1000 * 60 * 60 * 24)),
+        hours: Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)),
+        minutes: Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60)),
+        seconds: Math.floor((distance % (1000 * 60)) / 1000),
+      });
+    }, 1000);
+
+    return () => clearInterval(interval);
+  }, [targetDate]);
+
+  const toggleMusic = () => {
+    if (audioRef.current) {
+      if (isPlaying) {
+        audioRef.current.pause();
+      } else {
+        audioRef.current.play();
+      }
+      setIsPlaying(!isPlaying);
+    }
+  };
+
   const searchParams = useSearchParams();
   const to = searchParams.get("to");
 
@@ -41,6 +112,12 @@ function HomeContent() {
 
   const handleBukaUndangan = () => {
     setIsOpen(true);
+    if (audioRef.current) {
+      audioRef.current
+        .play()
+        .then(() => setIsPlaying(true))
+        .catch(() => console.log("Audio play prevented"));
+    }
     // Memberikan sedikit waktu agar DOM update (menghilangkan overflow-hidden) sebelum scroll
     setTimeout(() => {
       document.getElementById("section-2")?.scrollIntoView({ behavior: "smooth" });
@@ -253,7 +330,7 @@ function HomeContent() {
               <div>
                 <p className="font-bold text-sm mb-1 text-slate-900 drop-shadow-sm">Putra Kedua dari</p>
                 <p className="text-sm font-medium opacity-80 leading-relaxed text-slate-800 drop-shadow-sm">
-                  Bapak Adi (Alm)
+                  Bapak Adi Goceng (Alm)
                   <br />
                   &amp; Ibu Sanem
                 </p>
@@ -284,19 +361,19 @@ function HomeContent() {
               {/* Countdown */}
               <div className="flex justify-center gap-6 text-center text-slate-900">
                 <div className="flex flex-col items-center">
-                  <span className="text-3xl font-light mb-1">00</span>
+                  <span className="text-3xl font-light mb-1">{timeLeft.days.toString().padStart(2, '0')}</span>
                   <span className="text-[9px] tracking-widest uppercase opacity-70">Hari</span>
                 </div>
                 <div className="flex flex-col items-center">
-                  <span className="text-3xl font-light mb-1">00</span>
+                  <span className="text-3xl font-light mb-1">{timeLeft.hours.toString().padStart(2, '0')}</span>
                   <span className="text-[9px] tracking-widest uppercase opacity-70">Jam</span>
                 </div>
                 <div className="flex flex-col items-center">
-                  <span className="text-3xl font-light mb-1">00</span>
+                  <span className="text-3xl font-light mb-1">{timeLeft.minutes.toString().padStart(2, '0')}</span>
                   <span className="text-[9px] tracking-widest uppercase opacity-70">Menit</span>
                 </div>
                 <div className="flex flex-col items-center">
-                  <span className="text-3xl font-light mb-1">00</span>
+                  <span className="text-3xl font-light mb-1">{timeLeft.seconds.toString().padStart(2, '0')}</span>
                   <span className="text-[9px] tracking-widest uppercase opacity-70">Detik</span>
                 </div>
               </div>
@@ -335,7 +412,7 @@ function HomeContent() {
             className="space-y-6 flex flex-col items-start">
             <div className="space-y-1">
               <p className="font-bold text-sm tracking-wide text-slate-800">MINGGU, 27 SEPTEMBER 2026</p>
-              <p className="text-sm text-slate-700">Pukul : 09.00 WIB - Selesai</p>
+              <p className="text-sm text-slate-700">Pukul : 09:00 - 10:00 WIB</p>
             </div>
 
             <div className="space-y-1">
@@ -345,9 +422,13 @@ function HomeContent() {
               </p>
             </div>
 
-            <button className="flex items-center justify-center gap-2 rounded-md bg-white px-8 py-3 text-sm font-medium text-slate-800 shadow-md border border-slate-200 transition active:scale-95 hover:bg-slate-50 mt-2">
+            <a
+              href="https://google.com/maps?q=-6.337956,107.082077"
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center justify-center gap-2 rounded-md bg-white px-8 py-3 text-sm font-medium text-slate-800 shadow-md border border-slate-200 transition active:scale-95 hover:bg-slate-50 mt-2">
               <MapPin size={16} /> Buka Maps
-            </button>
+            </a>
           </motion.div>
         </div>
       </section>
@@ -382,7 +463,7 @@ function HomeContent() {
             className="space-y-6 flex flex-col items-end">
             <div className="space-y-1">
               <p className="font-bold text-sm tracking-wide text-slate-800">MINGGU, 27 SEPTEMBER 2026</p>
-              <p className="text-sm text-slate-700">Pukul : 11.00 WIB - Selesai</p>
+              <p className="text-sm text-slate-700">Pukul : 10:00 WIB - Selesai</p>
             </div>
 
             <div className="space-y-1">
@@ -392,9 +473,13 @@ function HomeContent() {
               </p>
             </div>
 
-            <button className="flex items-center justify-center gap-2 rounded-md bg-white px-8 py-3 text-sm font-medium text-slate-800 shadow-md border border-slate-200 transition active:scale-95 hover:bg-slate-50 mt-2">
+            <a
+              href="https://google.com/maps?q=-6.337956,107.082077"
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center justify-center gap-2 rounded-md bg-white px-8 py-3 text-sm font-medium text-slate-800 shadow-md border border-slate-200 transition active:scale-95 hover:bg-slate-50 mt-2">
               <MapPin size={16} /> Buka Maps
-            </button>
+            </a>
           </motion.div>
         </div>
       </section>
@@ -428,10 +513,9 @@ function HomeContent() {
           </div>
 
           <p className="text-center text-sm leading-relaxed text-slate-600 mt-8 px-2">
-            Kantor menjadi saksi bisu atas pertemuan pertama kami, bekerja di bidang yang sama dan lokasi yang sama
-            membuat frekuensi pertemuan yang tinggi acap kali membuat kami lebih sering berbincang.
+            Awal pertemuan pas ngelamar kerja ke PT yang sama, di sanalah langkah pertama kisah kami dimulai.
           </p>
-          <p className="font-serif tracking-widest text-slate-500 mt-4">- 2018 -</p>
+          <p className="font-serif tracking-widest text-slate-500 mt-4">- 2025 -</p>
         </motion.div>
 
         {/* Story 2: Lamaran */}
@@ -451,10 +535,10 @@ function HomeContent() {
           </div>
 
           <p className="text-center text-sm leading-relaxed text-slate-600 mt-8 px-2">
-            Setelah perjalanan panjang mengenal satu sama lain, kami memutuskan untuk melangkah ke jenjang yang lebih
-            serius dengan memohon doa restu dari kedua keluarga.
+            Setelah mantap satu sama lain, kami memutuskan untuk melangkah ke jenjang yang lebih serius dengan
+            melangsungkan lamaran.
           </p>
-          <p className="font-serif tracking-widest text-slate-500 mt-4">- 2025 -</p>
+          <p className="font-serif tracking-widest text-slate-500 mt-4">- 2026 -</p>
         </motion.div>
 
         {/* Story 3: Pernikahan */}
@@ -503,36 +587,18 @@ function HomeContent() {
         </motion.div>
 
         {/* Gallery Grid */}
-        <div className="w-full px-6 flex flex-col gap-4">
-          {/* Large Image (Foto Besar Atas) */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.8 }}
-            className="w-full aspect-[4/5] overflow-hidden shadow-md">
-            <Image src={bgGallery1} alt="Gallery 1" className="w-full h-full object-cover" />
-          </motion.div>
-
-          {/* Two Images Side by Side (2 Foto Kecil Bawah) */}
-          <div className="flex w-full gap-4">
+        <div className="w-full px-6 columns-2 gap-4 space-y-4">
+          {galleryImages.map((img, i) => (
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="w-1/2 aspect-[3/4] overflow-hidden shadow-md">
-              <Image src={bgGallery2} alt="Gallery 2" className="w-full h-full object-cover" />
+              key={i}
+              initial={{ opacity: 0, scale: 0.95 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true, amount: 0.1 }}
+              transition={{ duration: 0.6, delay: (i % 3) * 0.2 }}
+              className="w-full relative overflow-hidden shadow-md break-inside-avoid rounded-md">
+              <Image src={img} alt={`Gallery ${i}`} className="w-full h-auto object-cover" />
             </motion.div>
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.8, delay: 0.4 }}
-              className="w-1/2 aspect-[3/4] overflow-hidden shadow-md">
-              <Image src={bgGallery3} alt="Gallery 3" className="w-full h-full object-cover" />
-            </motion.div>
-          </div>
+          ))}
         </div>
       </section>
 
@@ -583,10 +649,10 @@ function HomeContent() {
                 {/* Kartu Bank Mandiri */}
                 <div className="w-full bg-slate-100 rounded-xl p-4 shadow-sm border border-slate-200 relative overflow-hidden">
                   <div className="text-left">
-                    <p className="font-bold text-slate-700 mb-4 text-sm tracking-widest">mandiri</p>
-                    <p className="font-mono text-lg font-bold text-slate-800 tracking-widest mb-4">0000000000</p>
+                    <p className="font-bold text-slate-700 mb-4 text-sm tracking-widest">Bank Mandiri</p>
+                    <p className="font-mono text-lg font-bold text-slate-800 tracking-widest mb-4">1560026518813</p>
                     <p className="text-[10px] text-slate-500 mb-1 uppercase tracking-wider">Atas Nama</p>
-                    <p className="font-bold text-xs text-slate-700 uppercase">NAMA PEMILIK REKENING</p>
+                    <p className="font-bold text-xs text-slate-700 uppercase">DWI INDRIYANI</p>
                   </div>
                   <button className="absolute bottom-4 right-4 bg-zinc-800 text-white p-2 rounded-md shadow hover:bg-zinc-800/80 transition active:scale-95">
                     <Copy size={16} />
@@ -596,10 +662,10 @@ function HomeContent() {
                 {/* Kartu Bank BJB */}
                 <div className="w-full bg-slate-100 rounded-xl p-4 shadow-sm border border-slate-200 relative overflow-hidden">
                   <div className="text-left">
-                    <p className="font-bold text-[#00A1E0] mb-4 text-sm tracking-widest">bank bjb</p>
-                    <p className="font-mono text-lg font-bold text-slate-800 tracking-widest mb-4">0000000000</p>
+                    <p className="font-bold text-[#00A1E0] mb-4 text-sm tracking-widest">Bank BNI</p>
+                    <p className="font-mono text-lg font-bold text-slate-800 tracking-widest mb-4">2090008883</p>
                     <p className="text-[10px] text-slate-500 mb-1 uppercase tracking-wider">Atas Nama</p>
-                    <p className="font-bold text-xs text-slate-700 uppercase">NAMA PEMILIK REKENING</p>
+                    <p className="font-bold text-xs text-slate-700 uppercase">Anggi Ibrahim</p>
                   </div>
                   <button className="absolute bottom-4 right-4 bg-zinc-800 text-white p-2 rounded-md shadow hover:bg-zinc-800/80 transition active:scale-95">
                     <Copy size={16} />
@@ -680,7 +746,7 @@ function HomeContent() {
               />
               <div className="flex gap-4 w-full">
                 <a
-                  href={`https://wa.me/6281234567890?text=Halo,%20saya%20*${encodeURIComponent(rsvpName.trim() || "Tamu")}*%20ingin%20mengkonfirmasi%20bahwa%20saya%20*HADIR*%20pada%20acara%20pernikahan%20Dwi%20%26%20Anggi.${rsvpMessage.trim() ? `%0A%0ADoa%20%26%20Ucapan:%0A_${encodeURIComponent(rsvpMessage.trim())}_` : ""}`}
+                  href={`https://wa.me/6281560026518813?text=Halo,%20saya%20*${encodeURIComponent(rsvpName.trim() || "Tamu")}*%20ingin%20mengkonfirmasi%20bahwa%20saya%20*HADIR*%20pada%20acara%20pernikahan%20Dwi%20%26%20Anggi.${rsvpMessage.trim() ? `%0A%0ADoa%20%26%20Ucapan:%0A_${encodeURIComponent(rsvpMessage.trim())}_` : ""}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex-1 flex flex-col items-center justify-center gap-3 bg-slate-50 border border-slate-200 hover:bg-slate-100 text-slate-700 py-5 rounded-md shadow-sm transition active:scale-95">
@@ -689,7 +755,7 @@ function HomeContent() {
                 </a>
 
                 <a
-                  href={`https://wa.me/6281234567890?text=Halo,%20saya%20*${encodeURIComponent(rsvpName.trim() || "Tamu")}*%20ingin%20mengkonfirmasi%20bahwa%20saya%20*TIDAK%20HADIR*%20pada%20acara%20pernikahan%20Dwi%20%26%20Anggi.%20Selamat%20ya!${rsvpMessage.trim() ? `%0A%0ADoa%20%26%20Ucapan:%0A_${encodeURIComponent(rsvpMessage.trim())}_` : ""}`}
+                  href={`https://wa.me/6281560026518813?text=Halo,%20saya%20*${encodeURIComponent(rsvpName.trim() || "Tamu")}*%20ingin%20mengkonfirmasi%20bahwa%20saya%20*TIDAK%20HADIR*%20pada%20acara%20pernikahan%20Dwi%20%26%20Anggi.%20Selamat%20ya!${rsvpMessage.trim() ? `%0A%0ADoa%20%26%20Ucapan:%0A_${encodeURIComponent(rsvpMessage.trim())}_` : ""}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex-1 flex flex-col items-center justify-center gap-3 bg-slate-50 border border-slate-200 hover:bg-slate-100 text-slate-700 py-5 rounded-md shadow-sm transition active:scale-95">
@@ -790,8 +856,29 @@ function HomeContent() {
           </a>
         </div>
 
-        <p className="text-[10px] text-slate-400 opacity-60">Alqisa Invitation</p>
+        <p className="text-[10px] text-slate-400 opacity-60">Digital Invitation</p>
       </section>
+
+      {/* Audio Element */}
+      <audio ref={audioRef} src="/music/di-akhir-perang.mp3" loop />
+
+      {/* Scroll to Top Button */}
+      {isOpen && (
+        <button
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          className="fixed bottom-[5.5rem] right-6 z-50 p-3 bg-white text-slate-800 rounded-full shadow-lg border border-slate-200 hover:bg-slate-50 transition active:scale-95">
+          <ChevronUp size={20} />
+        </button>
+      )}
+
+      {/* Floating Music Button */}
+      {isOpen && (
+        <button
+          onClick={toggleMusic}
+          className="fixed bottom-6 right-6 z-50 p-3 bg-zinc-800 text-white rounded-full shadow-lg hover:bg-zinc-700 transition active:scale-95">
+          {isPlaying ? <Music size={20} /> : <VolumeX size={20} />}
+        </button>
+      )}
     </main>
   );
 }
