@@ -95,12 +95,19 @@ function HomeContent() {
     }
   };
 
+  const handleCopy = (text: string) => {
+    navigator.clipboard.writeText(text);
+    setCopiedText(text);
+    setTimeout(() => setCopiedText(""), 2000);
+  };
+
   const searchParams = useSearchParams();
   const to = searchParams.get("to");
 
   const [isOpen, setIsOpen] = useState(false);
   const [isSec3InView, setIsSec3InView] = useState(false);
   const [isGiftOpen, setIsGiftOpen] = useState(false);
+  const [copiedText, setCopiedText] = useState("");
   const [rsvpName, setRsvpName] = useState("");
   const [rsvpMessage, setRsvpMessage] = useState("");
   const [isSec12InView, setIsSec12InView] = useState(false);
@@ -654,8 +661,10 @@ function HomeContent() {
                     <p className="text-[10px] text-slate-500 mb-1 uppercase tracking-wider">Atas Nama</p>
                     <p className="font-bold text-xs text-slate-700 uppercase">DWI INDRIYANI</p>
                   </div>
-                  <button className="absolute bottom-4 right-4 bg-zinc-800 text-white p-2 rounded-md shadow hover:bg-zinc-800/80 transition active:scale-95">
-                    <Copy size={16} />
+                  <button 
+                    onClick={() => handleCopy("1560026518813")}
+                    className="absolute bottom-4 right-4 bg-zinc-800 text-white p-2 rounded-md shadow hover:bg-zinc-800/80 transition active:scale-95">
+                    {copiedText === "1560026518813" ? <CheckCircle size={16} /> : <Copy size={16} />}
                   </button>
                 </div>
 
@@ -667,8 +676,10 @@ function HomeContent() {
                     <p className="text-[10px] text-slate-500 mb-1 uppercase tracking-wider">Atas Nama</p>
                     <p className="font-bold text-xs text-slate-700 uppercase">Anggi Ibrahim</p>
                   </div>
-                  <button className="absolute bottom-4 right-4 bg-zinc-800 text-white p-2 rounded-md shadow hover:bg-zinc-800/80 transition active:scale-95">
-                    <Copy size={16} />
+                  <button 
+                    onClick={() => handleCopy("2090008883")}
+                    className="absolute bottom-4 right-4 bg-zinc-800 text-white p-2 rounded-md shadow hover:bg-zinc-800/80 transition active:scale-95">
+                    {copiedText === "2090008883" ? <CheckCircle size={16} /> : <Copy size={16} />}
                   </button>
                 </div>
 
@@ -679,8 +690,10 @@ function HomeContent() {
                   <p className="text-xs text-slate-600 leading-relaxed text-left pr-10">
                     Kp Cikedokan RT/001 RW/006 Ds Cikedokan Kec Cikarang Barat Kabupaten Bekasi
                   </p>
-                  <button className="absolute top-1/2 -translate-y-1/2 right-4 bg-zinc-800 text-white p-2 rounded-md shadow hover:bg-zinc-800/80 transition active:scale-95">
-                    <Copy size={16} />
+                  <button 
+                    onClick={() => handleCopy("Kp Cikedokan RT/001 RW/006 Ds Cikedokan Kec Cikarang Barat Kabupaten Bekasi")}
+                    className="absolute top-1/2 -translate-y-1/2 right-4 bg-zinc-800 text-white p-2 rounded-md shadow hover:bg-zinc-800/80 transition active:scale-95">
+                    {copiedText === "Kp Cikedokan RT/001 RW/006 Ds Cikedokan Kec Cikarang Barat Kabupaten Bekasi" ? <CheckCircle size={16} /> : <Copy size={16} />}
                   </button>
                 </div>
               </motion.div>
