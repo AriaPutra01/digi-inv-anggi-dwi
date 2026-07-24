@@ -770,7 +770,7 @@ function HomeContent() {
               />
               <div className="flex gap-4 w-full">
                 <a
-                  href={`https://wa.me/6281560026518813?text=Halo,%20saya%20*${encodeURIComponent(rsvpName.trim() || "Tamu")}*%20ingin%20mengkonfirmasi%20bahwa%20saya%20*HADIR*%20pada%20acara%20pernikahan%20Dwi%20%26%20Anggi.${rsvpMessage.trim() ? `%0A%0ADoa%20%26%20Ucapan:%0A_${encodeURIComponent(rsvpMessage.trim())}_` : ""}`}
+                  href={`https://wa.me/628979774697?text=Halo,%20saya%20*${encodeURIComponent(rsvpName.trim() || "Tamu")}*%20ingin%20mengkonfirmasi%20bahwa%20saya%20*HADIR*%20pada%20acara%20pernikahan%20Dwi%20%26%20Anggi.${rsvpMessage.trim() ? `%0A%0ADoa%20%26%20Ucapan:%0A_${encodeURIComponent(rsvpMessage.trim())}_` : ""}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex-1 flex flex-col items-center justify-center gap-3 bg-slate-50 border border-slate-200 hover:bg-slate-100 text-slate-700 py-5 rounded-md shadow-sm transition active:scale-95">
@@ -779,7 +779,7 @@ function HomeContent() {
                 </a>
 
                 <a
-                  href={`https://wa.me/6281560026518813?text=Halo,%20saya%20*${encodeURIComponent(rsvpName.trim() || "Tamu")}*%20ingin%20mengkonfirmasi%20bahwa%20saya%20*TIDAK%20HADIR*%20pada%20acara%20pernikahan%20Dwi%20%26%20Anggi.%20Selamat%20ya!${rsvpMessage.trim() ? `%0A%0ADoa%20%26%20Ucapan:%0A_${encodeURIComponent(rsvpMessage.trim())}_` : ""}`}
+                  href={`https://wa.me/628979774697?text=Halo,%20saya%20*${encodeURIComponent(rsvpName.trim() || "Tamu")}*%20ingin%20mengkonfirmasi%20bahwa%20saya%20*TIDAK%20HADIR*%20pada%20acara%20pernikahan%20Dwi%20%26%20Anggi.%20Selamat%20ya!${rsvpMessage.trim() ? `%0A%0ADoa%20%26%20Ucapan:%0A_${encodeURIComponent(rsvpMessage.trim())}_` : ""}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex-1 flex flex-col items-center justify-center gap-3 bg-slate-50 border border-slate-200 hover:bg-slate-100 text-slate-700 py-5 rounded-md shadow-sm transition active:scale-95">
