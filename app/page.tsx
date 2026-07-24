@@ -424,6 +424,7 @@ function HomeContent() {
 
             <div className="space-y-1">
               <p className="font-bold text-sm tracking-wide text-slate-800">LOKASI AKAD NIKAH</p>
+              <p className="text-xs opacity-90 font-medium text-slate-700">Tempat: Kediaman mempelai wanita</p>
               <p className="text-xs opacity-80 leading-relaxed text-slate-700 max-w-[280px]">
                 Kp Cikedokan RT/001 RW/006 Ds Cikedokan Kec Cikarang Barat Kabupaten Bekasi
               </p>
@@ -475,6 +476,7 @@ function HomeContent() {
 
             <div className="space-y-1">
               <p className="font-bold text-sm tracking-wide text-slate-800">LOKASI RESEPSI</p>
+              <p className="text-xs opacity-90 font-medium text-slate-700">Tempat: Kediaman mempelai wanita</p>
               <p className="text-xs opacity-80 leading-relaxed text-slate-700 max-w-[280px]">
                 Kp Cikedokan RT/001 RW/006 Ds Cikedokan Kec Cikarang Barat Kabupaten Bekasi
               </p>
