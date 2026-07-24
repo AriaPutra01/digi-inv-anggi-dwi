@@ -512,15 +512,15 @@ function HomeContent() {
           className="flex flex-col items-center w-full px-6">
           <div className="h-20 w-[1px] bg-slate-400 mb-6" />
           <h3 className="text-4xl mb-8" style={{ fontFamily: "cursive" }}>
-            Awal Pertemuan
+            Awal Kisah
           </h3>
 
           <div className="w-full aspect-[3/4] relative overflow-hidden shadow-lg rounded-sm">
-            <Image src={bgStory1} alt="Awal Pertemuan" className="w-full h-full object-cover" />
+            <Image src={bgStory1} alt="Awal Kisah" className="w-full h-full object-cover" />
           </div>
 
           <p className="text-center text-sm leading-relaxed text-slate-600 mt-8 px-2">
-            Awal pertemuan pas ngelamar kerja ke PT yang sama, di sanalah langkah pertama kisah kami dimulai.
+            Tidak pernah kami sangka, dua orang asing yang berjalan di jalan hidup masing-masing akan dipertemukan oleh semesta. Berawal dari sapaan sederhana, tumbuh percakapan yang tak pernah terasa membosankan. Hari demi hari, tanpa disadari, nama yang dulu biasa saja perlahan menjadi doa yang selalu ingin disebutkan.
           </p>
           <p className="font-serif tracking-widest text-slate-500 mt-4">- 2025 -</p>
         </motion.div>
@@ -654,31 +654,42 @@ function HomeContent() {
                 <div className="w-full h-px bg-slate-200 mb-2" />
 
                 {/* Kartu Bank Mandiri */}
-                <div className="w-full bg-slate-100 rounded-xl p-4 shadow-sm border border-slate-200 relative overflow-hidden">
-                  <div className="text-left">
-                    <p className="font-bold text-slate-700 mb-4 text-sm tracking-widest">Bank Mandiri</p>
-                    <p className="font-mono text-lg font-bold text-slate-800 tracking-widest mb-4">1560026518813</p>
-                    <p className="text-[10px] text-slate-500 mb-1 uppercase tracking-wider">Atas Nama</p>
-                    <p className="font-bold text-xs text-slate-700 uppercase">DWI INDRIYANI</p>
+                <div className="w-full bg-gradient-to-br from-blue-900 to-blue-800 rounded-xl p-5 shadow-lg relative overflow-hidden text-white border border-blue-700/50">
+                  {/* Decorative element */}
+                  <div className="absolute -right-4 -top-4 w-24 h-24 bg-white/5 rounded-full blur-xl" />
+                  
+                  <div className="text-left relative z-10">
+                    <p className="font-bold text-yellow-400 mb-6 text-sm tracking-widest italic">mandiri</p>
+                    <p className="font-mono text-xl font-bold tracking-widest mb-4 drop-shadow-md">1560 0265 1881 3</p>
+                    <div className="flex flex-col">
+                      <p className="text-[9px] text-blue-200 mb-1 uppercase tracking-widest">Cardholder Name</p>
+                      <p className="font-bold text-xs uppercase tracking-wide">DWI INDRIYANI</p>
+                    </div>
                   </div>
                   <button 
                     onClick={() => handleCopy("1560026518813")}
-                    className="absolute bottom-4 right-4 bg-zinc-800 text-white p-2 rounded-md shadow hover:bg-zinc-800/80 transition active:scale-95">
+                    className="absolute bottom-5 right-5 bg-white/10 hover:bg-white/20 text-white p-2 rounded-md shadow-sm backdrop-blur-sm transition active:scale-95 border border-white/10 z-10">
                     {copiedText === "1560026518813" ? <CheckCircle size={16} /> : <Copy size={16} />}
                   </button>
                 </div>
 
-                {/* Kartu Bank BJB */}
-                <div className="w-full bg-slate-100 rounded-xl p-4 shadow-sm border border-slate-200 relative overflow-hidden">
-                  <div className="text-left">
-                    <p className="font-bold text-[#00A1E0] mb-4 text-sm tracking-widest">Bank BNI</p>
-                    <p className="font-mono text-lg font-bold text-slate-800 tracking-widest mb-4">2090008883</p>
-                    <p className="text-[10px] text-slate-500 mb-1 uppercase tracking-wider">Atas Nama</p>
-                    <p className="font-bold text-xs text-slate-700 uppercase">Anggi Ibrahim</p>
+                {/* Kartu Bank BNI */}
+                <div className="w-full bg-gradient-to-br from-teal-700 to-teal-600 rounded-xl p-5 shadow-lg relative overflow-hidden text-white border border-teal-500/50">
+                  {/* Decorative element */}
+                  <div className="absolute -right-8 -bottom-8 w-32 h-32 bg-orange-400/10 rounded-full blur-2xl" />
+                  <div className="absolute -left-4 -top-4 w-20 h-20 bg-white/10 rounded-full blur-xl" />
+
+                  <div className="text-left relative z-10">
+                    <p className="font-bold text-orange-400 mb-6 text-sm tracking-widest italic">BNI</p>
+                    <p className="font-mono text-xl font-bold tracking-widest mb-4 drop-shadow-md">2090 0088 83</p>
+                    <div className="flex flex-col">
+                      <p className="text-[9px] text-teal-200 mb-1 uppercase tracking-widest">Cardholder Name</p>
+                      <p className="font-bold text-xs uppercase tracking-wide">ANGGI IBRAHIM</p>
+                    </div>
                   </div>
                   <button 
                     onClick={() => handleCopy("2090008883")}
-                    className="absolute bottom-4 right-4 bg-zinc-800 text-white p-2 rounded-md shadow hover:bg-zinc-800/80 transition active:scale-95">
+                    className="absolute bottom-5 right-5 bg-white/10 hover:bg-white/20 text-white p-2 rounded-md shadow-sm backdrop-blur-sm transition active:scale-95 border border-white/10 z-10">
                     {copiedText === "2090008883" ? <CheckCircle size={16} /> : <Copy size={16} />}
                   </button>
                 </div>
